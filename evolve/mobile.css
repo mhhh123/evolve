@@ -1,0 +1,2605 @@
+/* Mobile UI inspired by reference: resources on top, game below, 3-tab bottom nav */
+
+:root {
+  --mobile-nav-h: 3.75rem;
+  --mobile-top-h: 1.35rem;
+  --m-bg: #0f1113;
+  --m-card: #181c1e;
+  --m-card-2: #212628;
+  --m-border: rgba(255, 255, 255, 0.09);
+  --m-accent: #1abc9c;
+  --m-accent-soft: rgba(26, 188, 156, 0.2);
+  --m-warn: #f5d76e;
+  --m-text: #f2f4f5;
+  --m-muted: #9aa3a6;
+  --m-radius-sm: 0.65rem;
+  --m-radius-md: 0.85rem;
+  --m-radius-lg: 1rem;
+  --m-shadow: 0 8px 28px rgba(0, 0, 0, 0.38);
+  --touch-min: 2.75rem;
+}
+
+html.mobile-app,
+html.mobile-app body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  -webkit-text-size-adjust: 100%;
+  touch-action: manipulation;
+  background: var(--m-bg);
+  color: var(--m-text);
+}
+
+html.mobile-app body {
+  padding-top: 0;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+html.mobile-app .loading {
+  min-height: 100vh;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Compact calendar strip — extend background through status-bar inset (no black band) */
+html.mobile-app .topBar {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex !important;
+  height: auto !important;
+  min-height: calc(env(safe-area-inset-top, 0px) + 1.45rem);
+  line-height: 1.15;
+  flex-wrap: nowrap;
+  align-items: flex-end;
+  padding: env(safe-area-inset-top, 0px) 0.55rem 0.2rem;
+  box-sizing: border-box;
+  font-size: 0.68rem;
+  gap: 0.25rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  background: linear-gradient(180deg, #1a1f22 0%, #161a1c 100%) !important;
+  border-bottom: 1px solid var(--m-border);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
+}
+
+html.mobile-app .topBar::-webkit-scrollbar {
+  display: none;
+}
+
+html.mobile-app .topBar .topBarQuickCtrl {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-right: auto;
+  order: -1;
+}
+
+html.mobile-app .topBar .topBarQuickCtrl .button {
+  height: 1.35rem;
+  font-size: 0.62rem;
+  padding: 0 0.35rem;
+  line-height: 1.1;
+}
+
+html.mobile-app .topBar .topBarQuickCtrl .top-ctrl-cycle {
+  cursor: pointer;
+  touch-action: manipulation;
+  min-width: 2.65rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+html.mobile-app .topBar .planetWrap,
+html.mobile-app .topBar .calendar,
+html.mobile-app .topBar .version {
+  margin: 0;
+  white-space: nowrap;
+}
+
+html.mobile-app .topBar .version {
+  display: none !important;
+}
+
+html.mobile-app .topBar .calendar {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.2rem;
+}
+
+html.mobile-app .topBar .topBarPauseBtn {
+  flex: 0 0 auto;
+  cursor: pointer;
+  touch-action: manipulation;
+  min-width: 2.35rem;
+  min-height: 1.85rem;
+  margin-left: 0.15rem;
+  padding: 0.35rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.mobile-app .topBar .topBarPauseBtn #pausegame {
+  pointer-events: none;
+}
+
+html.mobile-app .topBar .topBarPauseBtn .play {
+  bottom: 0;
+  border-top-width: 0.3rem;
+  border-left-width: 0.45rem;
+  border-bottom-width: 0.3rem;
+}
+
+html.mobile-app .topBar .topBarPauseBtn .pause {
+  bottom: 0;
+  width: 0.15rem;
+  height: 0.75rem;
+}
+
+html.mobile-app .main {
+  margin: 0 !important;
+  margin-top: 0 !important;
+  padding: calc(env(safe-area-inset-top, 0px) + 1.65rem + 0.35rem) 0.55rem
+    calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 0.35rem);
+  height: 100dvh;
+  height: 100vh;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.mobile-app body.m-panel-game .main {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app .main .leftColumn {
+  height: auto !important;
+  max-height: none !important;
+}
+
+html.mobile-app #queueColumn,
+html.mobile-app .queueCol {
+  display: none !important;
+}
+
+html.mobile-app .main > .columns {
+  display: flex;
+  flex-direction: column;
+  align-content: flex-start;
+  margin: 0;
+  height: 100%;
+  gap: 0.55rem;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app body.m-panel-game .main > .columns {
+  height: auto;
+  min-height: 0;
+  overflow: visible;
+  gap: 0.45rem;
+}
+
+html.mobile-app .main > .columns > .column {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding: 0 !important;
+  min-width: 0 !important;
+  height: auto !important;
+  overflow: visible !important;
+}
+
+/* Hide Settings/Resources main tabs on game panel — bottom nav / top list instead */
+html.mobile-app body.m-panel-game #mainTabs .tabs li.m-tab-settings,
+html.mobile-app body.m-panel-game #mainTabs .tabs li.m-tab-resources,
+html.mobile-app body.m-panel-game #mainTabs nav.tabs ul li.m-tab-settings,
+html.mobile-app body.m-panel-game #mainTabs nav.tabs ul li.m-tab-resources {
+  display: none !important;
+}
+
+/* On game panel only hide settings/resources tab pills — switch tab in JS, do not hide active panel (causes blank screen) */
+
+/* ===== GAME: resources on top + play content below ===== */
+html.mobile-app body.m-panel-game .leftColumn,
+html.mobile-app body.m-panel-game #mainColumn {
+  display: block !important;
+}
+
+html.mobile-app body.m-panel-game .leftColumn {
+  order: 1;
+  flex-shrink: 0;
+}
+
+html.mobile-app body.m-panel-game #mainColumn {
+  order: 2;
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow: visible;
+  width: 100%;
+  align-self: flex-start;
+}
+
+html.mobile-app body.m-panel-game #mainColumn .content {
+  min-height: 0;
+  height: auto !important;
+  flex: 0 0 auto;
+}
+
+html.mobile-app body.m-panel-game #mainTabs,
+html.mobile-app body.m-panel-game #mainTabs.b-tabs,
+html.mobile-app body.m-panel-game #mainTabs > .tab-content,
+html.mobile-app body.m-panel-game #mainTabs > section.tab-content,
+html.mobile-app body.m-panel-game #mainTabs .tab-item,
+html.mobile-app body.m-panel-game #mainTabs .tab-item.sticky,
+html.mobile-app body.m-panel-game #mainColumn .content,
+html.mobile-app body.m-panel-game #mainTabs #evolution {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  position: static !important;
+}
+
+/* Message log lives in #sideQueue; only on bottom「日志」tab */
+html.mobile-app #sideQueue {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-log #sideQueue {
+  display: block !important;
+}
+
+html.mobile-app .leftColumn {
+  display: flex;
+  flex-direction: column;
+}
+
+html.mobile-app .leftColumn .race.colHeader {
+  order: 1;
+}
+
+html.mobile-app body.m-panel-game #resources {
+  order: 2;
+}
+
+html.mobile-app body.m-panel-log #sideQueue {
+  order: 1;
+  flex: 1;
+  min-height: 0;
+}
+
+html.mobile-app .promoBar {
+  display: none !important;
+}
+
+
+/* Race header card */
+html.mobile-app .leftColumn .race.colHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin: 0 0 0.45rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--m-radius-lg);
+  background: linear-gradient(135deg, var(--m-card-2) 0%, var(--m-card) 100%);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow);
+}
+
+html.mobile-app .leftColumn .race .name {
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+html.mobile-app .leftColumn .race .morale-contain,
+html.mobile-app .leftColumn .race .power {
+  text-align: right;
+  font-size: 0.82rem;
+  line-height: 1.35;
+}
+
+/* Resources card */
+html.mobile-app body.m-panel-game #resources {
+  margin: 0;
+  padding: 0.45rem 0.55rem 0.5rem;
+  max-height: min(30vh, 15rem);
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow);
+  height: auto !important;
+}
+
+html.mobile-app body.m-panel-game #resources::before {
+  content: "资源";
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--m-muted);
+  margin: 0.05rem 0.2rem 0.4rem;
+  letter-spacing: 0.08em;
+}
+
+html.mobile-app .resources .resource[style*="display: none"] {
+  display: none !important;
+}
+
+html.mobile-app .resources .resource {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 1.7rem;
+  font-size: 0.86rem;
+  padding: 0.22rem 0.35rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  position: relative;
+  isolation: isolate;
+  border-radius: 6px;
+  margin-bottom: 0.12rem;
+  background: rgba(255, 255, 255, 0.03);
+}
+
+html.mobile-app .resources .resource:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+/* Dynamic fill bar (uses --percent-full from resources.js, same as desktop showBar) */
+html.mobile-app .resources .resource.showBar.prime::before,
+html.mobile-app .resources .resource.showBar.alt::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  transition: background 0.35s ease;
+}
+
+html.mobile-app .resources .resource.showBar.prime::before {
+  background: linear-gradient(
+    to right,
+    rgba(72, 199, 142, 0.26) 0%,
+    rgba(72, 199, 142, 0.26) var(--percent-full, 0%),
+    transparent calc(var(--percent-full, 0%) + 1px),
+    transparent 100%
+  );
+}
+
+html.mobile-app .resources .resource.showBar.alt::before {
+  background: linear-gradient(
+    to right,
+    rgba(88, 166, 255, 0.22) 0%,
+    rgba(88, 166, 255, 0.22) var(--percent-full, 0%),
+    transparent calc(var(--percent-full, 0%) + 1px),
+    transparent 100%
+  );
+}
+
+html.mobile-app .resources .resource.showBar:not(.prime):not(.alt)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to right,
+    rgba(130, 130, 130, 0.2) 0%,
+    rgba(130, 130, 130, 0.2) var(--percent-full, 0%),
+    transparent calc(var(--percent-full, 0%) + 1px),
+    transparent 100%
+  );
+}
+
+/* At storage cap (≥99%) — distinct from partial */
+html.mobile-app .resources .resource.res-capped {
+  box-shadow: inset 0 0 0 1px rgba(241, 196, 15, 0.45);
+  background: rgba(241, 196, 15, 0.07);
+}
+
+html.mobile-app .resources .resource.res-capped.showBar.prime::before,
+html.mobile-app .resources .resource.res-capped.showBar.alt::before {
+  background: linear-gradient(
+    to right,
+    rgba(241, 196, 15, 0.32) 0%,
+    rgba(241, 196, 15, 0.32) 100%
+  );
+}
+
+html.mobile-app .resources .resource.res-capped .count {
+  font-weight: 700;
+}
+
+html.mobile-app .resources .resource:not(.res-capped):not(.crafted) .count {
+  opacity: 0.95;
+}
+
+html.mobile-app .resources .resource > div,
+html.mobile-app .resources .resource > span {
+  position: relative;
+  z-index: 1;
+}
+
+html.mobile-app .resources .resource > div {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 0;
+}
+
+html.mobile-app .resources .resource > :nth-child(2) {
+  flex: 0 0 auto;
+}
+
+html.mobile-app .resources .resource > .diff,
+html.mobile-app .resources .resource > :nth-child(3),
+html.mobile-app .resources .resource .craftable {
+  flex: 0 0 auto;
+  width: auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* Main content card */
+html.mobile-app #mainColumn .content {
+  padding: 0.55rem !important;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow);
+}
+
+html.mobile-app body.m-panel-game #mainTabs > .tabs {
+  position: sticky;
+  top: 0;
+  z-index: 6;
+  padding: 0.2rem 0 0.4rem;
+  margin-bottom: 0.4rem !important;
+  background: linear-gradient(180deg, var(--m-card) 82%, rgba(24, 28, 30, 0));
+}
+
+html.mobile-app #mainColumn .content > .tab-content,
+html.mobile-app #mainColumn .content .tab-item {
+  padding: 0 !important;
+}
+
+html.mobile-app #mainColumn .content .settings {
+  margin-left: 0;
+  height: auto !important;
+  padding-bottom: 0.5rem;
+}
+
+/* Pill tabs */
+html.mobile-app #mainTabs > .tabs,
+html.mobile-app .resTabs > .tabs {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  border: 0 !important;
+  margin: 0 0 0.55rem !important;
+}
+
+html.mobile-app #mainTabs > .tabs::-webkit-scrollbar,
+html.mobile-app .resTabs > .tabs::-webkit-scrollbar {
+  display: none;
+}
+
+html.mobile-app #mainTabs > .tabs ul,
+html.mobile-app .resTabs > .tabs ul {
+  flex-wrap: nowrap;
+  margin: 0 !important;
+  padding: 0;
+  border: 0 !important;
+  gap: 0.35rem;
+}
+
+html.mobile-app #mainTabs > .tabs li,
+html.mobile-app .resTabs > .tabs li {
+  flex: 0 0 auto;
+  margin: 0 !important;
+}
+
+html.mobile-app #mainTabs > .tabs a,
+html.mobile-app .resTabs > .tabs a {
+  border: 1px solid var(--m-border) !important;
+  border-radius: 999px !important;
+  padding: 0.42rem 0.85rem !important;
+  font-size: 0.86rem !important;
+  white-space: nowrap;
+  background: transparent !important;
+  color: var(--m-muted) !important;
+}
+
+html.mobile-app #mainTabs > .tabs li.is-active a,
+html.mobile-app .resTabs > .tabs li.is-active a {
+  background: var(--m-accent-soft) !important;
+  border-color: var(--m-accent) !important;
+  color: var(--m-accent) !important;
+  font-weight: 700;
+}
+
+html.mobile-app .resTabs > section,
+html.mobile-app .govTabs2 > section,
+html.mobile-app .content .mtab,
+html.mobile-app .main .content #city,
+html.mobile-app .main .content #tech,
+html.mobile-app .resTabs .tab-content {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: static !important;
+}
+
+/* Buefy tabs: visibility is v-show on .tab-item (is-active is only on nav <li>). Do not force display on .tab-item. */
+html.mobile-app body.m-panel-game #mainTabs > .tab-content > .tab-item {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: static !important;
+}
+
+html.mobile-app .resTabs .tab-item {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  overflow: visible !important;
+  position: static !important;
+}
+
+html.mobile-app .sticky {
+  position: static !important;
+}
+
+/* Action buttons: two per row (inline-block — do not grid tab-item roots) */
+html.mobile-app .main .content .divider,
+html.mobile-app .main .content .city,
+html.mobile-app .main .content .tech,
+html.mobile-app .main .content .actionList,
+html.mobile-app .main .content .garrison,
+html.mobile-app .main .content .doublePane {
+  display: block !important;
+  width: 100% !important;
+  clear: both;
+}
+
+html.mobile-app .main .content .action {
+  display: inline-block !important;
+  vertical-align: top;
+  position: relative;
+  width: calc(50% - 0.25rem) !important;
+  max-width: calc(50% - 0.25rem) !important;
+  margin: 0 0.125rem 0.4rem !important;
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+html.mobile-app .main .content .action.action-has-tip {
+  display: inline-flex !important;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 0.2rem;
+}
+
+html.mobile-app .main .content .action .action-body {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* Early evolution: one action should not leave a half-width gap */
+html.mobile-app #evolution .action:only-of-type,
+html.mobile-app #evolution .action:first-child:last-child {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html.mobile-app #evolution .action.action-has-tip:only-of-type,
+html.mobile-app #evolution .action.action-has-tip:first-child:last-child {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html.mobile-app .main .content .action a.button,
+html.mobile-app .main .content .action span.oldTech {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  min-height: 2.35rem;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0.55rem 0.5rem !important;
+  font-size: 0.82rem;
+  display: block !important;
+  box-sizing: border-box;
+  border-radius: 0.75rem !important;
+  text-align: left;
+  line-height: 1.2;
+  white-space: normal;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+
+html.mobile-app .main .content .action .aTitle {
+  font-size: 0.82rem;
+  line-height: 1.2rem;
+  text-align: left;
+  white-space: normal;
+  display: block;
+}
+
+html.mobile-app .main .content .action a.button span.count {
+  top: 0.35rem !important;
+  right: 0.45rem !important;
+  border-radius: 0.45rem !important;
+  padding: 0.1rem 0.35rem !important;
+  font-size: 0.78rem;
+}
+
+html.mobile-app .main .content .action div.special,
+html.mobile-app .main .content .action span.on,
+html.mobile-app .main .content .action span.off {
+  height: 1.4rem;
+  line-height: 1.2rem;
+  min-width: 1.4rem;
+  padding: 0 0.4rem;
+}
+
+html.mobile-app .main .content .action .action-tip-bubble {
+  flex: 0 0 1.25rem;
+  align-self: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 1px solid rgba(88, 166, 255, 0.55);
+  border-radius: 999px;
+  background: rgba(15, 20, 24, 0.92);
+  color: #8ec5ff;
+  font-size: 0.62rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  touch-action: manipulation;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+}
+
+html.mobile-app .popper.popper-interactive {
+  pointer-events: auto !important;
+}
+
+html.mobile-app .basic-button,
+html.mobile-app .add,
+html.mobile-app .sub {
+  min-height: 1.85rem;
+  line-height: 1.85rem;
+  padding-left: 0.6rem;
+  padding-right: 0.6rem;
+  border-radius: 0.55rem;
+}
+
+html.mobile-app .button {
+  min-height: 2.2rem;
+  border-radius: 0.65rem !important;
+}
+
+html.mobile-app .modal .actionSpace {
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+html.mobile-app .modal:not(.crispr-privilege-overlay) .animation-content,
+html.mobile-app .modal:not(.crispr-privilege-overlay) .modal-content {
+  width: 94vw !important;
+  max-width: 94vw !important;
+  margin: 0 auto;
+}
+
+html.mobile-app .modal .modalBody {
+  max-height: calc(100dvh - 6rem);
+  max-height: calc(100vh - 6rem);
+}
+
+html.mobile-app .modal > div.popper,
+html.mobile-app .main > div.popper {
+  max-width: 92vw;
+}
+
+html.mobile-app .doublePane {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+html.mobile-app .doublePane > div,
+html.mobile-app .doublePane > div.left,
+html.mobile-app .doublePane > div.right {
+  width: 100%;
+}
+
+html.mobile-app .tradeOffer .trade-offer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+}
+
+html.mobile-app .industry .current,
+html.mobile-app .current {
+  min-width: 3.5rem;
+}
+
+/* ===== CIVICS STEPPERS (内政) ===== */
+html.mobile-app #civics .jobList {
+  max-width: none;
+  width: 100%;
+}
+
+html.mobile-app #civics .job {
+  margin-left: 0;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--m-border);
+}
+
+html.mobile-app #civics .job:last-child {
+  border-bottom: none;
+}
+
+html.mobile-app #civics .job .job_label {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2rem 0.45rem;
+}
+
+html.mobile-app #civics .job .job_label :first-child {
+  width: auto;
+  max-width: 100%;
+  margin-right: 0 !important;
+  font-size: 0.9rem;
+}
+
+html.mobile-app #civics .job .job_label h3 {
+  margin: 0;
+  font-weight: 600;
+}
+
+html.mobile-app #civics .job .job_label .count,
+html.mobile-app #civics .job .job_label > span:nth-child(2) {
+  min-width: 2.5rem;
+  font-size: 0.86rem;
+  font-weight: 600;
+  text-align: center;
+  color: var(--m-text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--m-border);
+  border-radius: 0.45rem;
+  padding: 0.12rem 0.4rem;
+}
+
+html.mobile-app #civics .job .controls {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: stretch;
+  margin: 0 0 0 0.15rem;
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius-sm);
+  background: var(--m-card-2);
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+html.mobile-app #civics .job .controls .sub,
+html.mobile-app #civics .job .controls .add {
+  margin: 0 !important;
+  min-height: var(--touch-min);
+  min-width: var(--touch-min);
+  line-height: 1 !important;
+  padding: 0 0.55rem !important;
+  border-radius: 0 !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  border-right: 1px solid var(--m-border);
+  touch-action: manipulation;
+}
+
+html.mobile-app #civics .job .controls .add {
+  border-right: none;
+}
+
+html.mobile-app #civics .job .controls .sub:active,
+html.mobile-app #civics .job .controls .add:active {
+  background: var(--m-accent-soft);
+}
+
+html.mobile-app #civics .sshifter {
+  margin: 0 0 0.5rem;
+}
+
+html.mobile-app #civics .sshifter button {
+  min-height: var(--touch-min);
+  margin: 0 0.35rem 0.35rem 0;
+  border-radius: var(--m-radius-sm) !important;
+}
+
+html.mobile-app #government .taxRate,
+html.mobile-app #c_garrison .tactics,
+html.mobile-app #garrison .tactics {
+  height: auto;
+  min-height: 0;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.55rem;
+  margin: 0.5rem 0;
+}
+
+html.mobile-app #government .taxRate > h3,
+html.mobile-app #c_garrison .tactics > span:first-child,
+html.mobile-app #garrison .tactics > span:first-child {
+  flex: 1 1 100%;
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  width: auto !important;
+  cursor: default;
+}
+
+html.mobile-app #government .taxRate .sub,
+html.mobile-app #government .taxRate .current,
+html.mobile-app #government .taxRate .add,
+html.mobile-app #c_garrison .tactics .sub,
+html.mobile-app #c_garrison .tactics .current,
+html.mobile-app #c_garrison .tactics .add,
+html.mobile-app #garrison .tactics .sub,
+html.mobile-app #garrison .tactics .current,
+html.mobile-app #garrison .tactics .add {
+  margin: 0 !important;
+  min-height: var(--touch-min);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border: 1px solid var(--m-border);
+  background: var(--m-card-2);
+  touch-action: manipulation;
+}
+
+html.mobile-app #government .taxRate .sub,
+html.mobile-app #c_garrison .tactics .sub,
+html.mobile-app #garrison .tactics .sub {
+  min-width: var(--touch-min);
+  padding: 0 0.55rem !important;
+  border-radius: var(--m-radius-sm) 0 0 var(--m-radius-sm) !important;
+  border-right: none;
+  line-height: 1 !important;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+html.mobile-app #government .taxRate .current,
+html.mobile-app #c_garrison .tactics .current,
+html.mobile-app #garrison .tactics .current {
+  min-width: 4rem;
+  padding: 0 0.55rem !important;
+  border-radius: 0 !important;
+  border-left: none;
+  border-right: none;
+  line-height: 1.2 !important;
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+html.mobile-app #government .taxRate .add,
+html.mobile-app #c_garrison .tactics .add,
+html.mobile-app #garrison .tactics .add {
+  min-width: var(--touch-min);
+  padding: 0 0.55rem !important;
+  border-radius: 0 var(--m-radius-sm) var(--m-radius-sm) 0 !important;
+  border-left: none;
+  line-height: 1 !important;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+html.mobile-app #government .taxRate .sub:active,
+html.mobile-app #government .taxRate .add:active,
+html.mobile-app #c_garrison .tactics .sub:active,
+html.mobile-app #c_garrison .tactics .add:active,
+html.mobile-app #garrison .tactics .sub:active,
+html.mobile-app #garrison .tactics .add:active {
+  background: var(--m-accent-soft);
+}
+
+html.mobile-app #government .government .govType button {
+  min-height: var(--touch-min);
+  border-radius: var(--m-radius-sm) !important;
+}
+
+html.mobile-app #r_govern1 .govOffice .options .storage {
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+html.mobile-app #r_govern1 .govOffice .options .storage > div,
+html.mobile-app #r_govern1 .govOffice .options .bal_storage > div {
+  width: 100%;
+}
+
+html.mobile-app #r_govern1 .b-field {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.3rem;
+  margin-bottom: 0.65rem;
+}
+
+html.mobile-app #r_govern1 .b-numberinput {
+  width: 100%;
+  max-width: 100%;
+}
+
+html.mobile-app #r_govern1 .b-numberinput .control,
+html.mobile-app #r_govern1 .b-numberinput input.input {
+  width: 100%;
+  max-width: 100%;
+}
+
+html.mobile-app #r_govern1 .b-numberinput input.input {
+  min-height: var(--touch-min);
+  text-align: center;
+  border-radius: var(--m-radius-sm);
+  background: var(--m-card-2) !important;
+  border: 1px solid var(--m-border) !important;
+  font-size: 0.95rem;
+}
+
+/* ===== LOG ===== */
+html.mobile-app body.m-panel-log .leftColumn {
+  display: block !important;
+}
+
+html.mobile-app body.m-panel-log #mainColumn {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-log #resources,
+html.mobile-app body.m-panel-log .leftColumn .race {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-log #sideQueue .bldQueue {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-log .leftColumn::before {
+  content: "事件日志";
+  display: block;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.45rem 0.15rem;
+  color: var(--m-text);
+}
+
+html.mobile-app body.m-panel-log #sideQueue .msgQueue {
+  height: calc(100dvh - 8rem) !important;
+  height: calc(100vh - 8rem) !important;
+  resize: none;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow);
+  font-size: 0.84rem;
+  line-height: 1.45;
+}
+
+/* ===== SETTINGS ===== */
+html.mobile-app body.m-panel-settings .leftColumn {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-settings #mainColumn {
+  display: block !important;
+}
+
+html.mobile-app body.m-panel-settings #mainTabs > .tabs {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-settings #mainTabs > .tab-content > .tab-item {
+  display: none !important;
+}
+
+html.mobile-app body.m-panel-settings #mainTabs > .tab-content > .tab-item.m-tab-settings,
+html.mobile-app body.m-panel-settings #settings {
+  display: block !important;
+}
+
+html.mobile-app body.m-panel-settings .main {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app body.m-panel-settings #mainColumn .content {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 0.35rem 0 !important;
+}
+
+html.mobile-app body.m-panel-settings #mainColumn .content .settings {
+  padding-bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px) + 0.75rem);
+}
+
+/* ===== EQUIP tab (bottom nav — inline, not modal) ===== */
+html.mobile-app #mobileEquipDock {
+  display: none;
+  position: fixed;
+  z-index: 35;
+  top: calc(env(safe-area-inset-top, 0px) + 1.65rem);
+  left: 0;
+  right: 0;
+  bottom: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  flex-direction: column;
+  padding: 0.35rem 0.55rem 0.25rem;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+html.mobile-app body.m-panel-equip #mobileEquipDock {
+  display: flex;
+}
+
+html.mobile-app body.m-panel-equip .main {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+html.mobile-app .mobile-equip-head {
+  flex-shrink: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.35rem 0.15rem;
+  color: var(--m-text);
+}
+
+html.mobile-app .mobile-equip-root {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0 !important;
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  border-radius: var(--m-radius-lg);
+  box-shadow: var(--m-shadow);
+}
+
+html.mobile-app .mobile-equip-root #equipmentPanel.equip-hub {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0.45rem 0.5rem 0.35rem;
+}
+
+html.mobile-app .mobile-equip-root #equipmentPanel .crispr-privilege-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app body.m-panel-settings #settings::before {
+  content: "设置";
+  display: block;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin: 0 0 0.65rem 0.1rem;
+  color: var(--m-text);
+}
+
+html.mobile-app body.m-panel-settings #settings > div.theme,
+html.mobile-app body.m-panel-settings #settings > div.localization,
+html.mobile-app body.m-panel-settings #settings > div.queue,
+html.mobile-app body.m-panel-settings #settings > .reset-reward-tools,
+html.mobile-app body.m-panel-settings #settings > .know-trait-tools,
+html.mobile-app body.m-panel-settings #settings > .equip-tools,
+html.mobile-app body.m-panel-settings #settings > .crispr-tools {
+  margin: 0 0 0.55rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--m-radius-lg);
+  background: var(--m-card);
+  border: 1px solid var(--m-border);
+  box-shadow: var(--m-shadow);
+  box-sizing: border-box;
+}
+
+html.mobile-app body.m-panel-settings #settings > div.theme .button,
+html.mobile-app body.m-panel-settings #settings > div.localization .button,
+html.mobile-app body.m-panel-settings #settings > div.queue .button,
+html.mobile-app body.m-panel-settings #settings > .crispr-tools .button {
+  margin: 0.35rem 0.35rem 0 0;
+}
+
+html.mobile-app body.m-panel-settings #settings > .reset-reward-tools .has-text-warning,
+html.mobile-app body.m-panel-settings #settings > .know-trait-tools .has-text-warning,
+html.mobile-app body.m-panel-settings #settings > .equip-tools .has-text-warning,
+html.mobile-app body.m-panel-settings #settings > .crispr-tools .has-text-warning {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--m-warn) !important;
+  margin-bottom: 0.25rem;
+}
+
+html.mobile-app body.m-panel-settings #settings > .setting.b-switch {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0 !important;
+  padding: 0.55rem 0.8rem;
+  background: var(--m-card);
+  border-left: 1px solid var(--m-border);
+  border-right: 1px solid var(--m-border);
+}
+
+html.mobile-app body.m-panel-settings #settings > .setting.b-switch:first-of-type {
+  margin-top: 0.15rem !important;
+  border-top: 1px solid var(--m-border);
+  border-top-left-radius: var(--m-radius-lg);
+  border-top-right-radius: var(--m-radius-lg);
+}
+
+html.mobile-app body.m-panel-settings #settings > .setting.b-switch:last-of-type {
+  margin-bottom: 0.65rem !important;
+  border-bottom: 1px solid var(--m-border);
+  border-bottom-left-radius: var(--m-radius-lg);
+  border-bottom-right-radius: var(--m-radius-lg);
+}
+
+/* Bottom navigation — game / log / relics / settings */
+#mobileNav {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  display: none;
+  height: calc(var(--mobile-nav-h) + env(safe-area-inset-bottom, 0px));
+  padding: 0.2rem 0.4rem env(safe-area-inset-bottom, 0px);
+  background: rgba(15, 17, 19, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--m-border);
+  box-shadow: 0 -6px 24px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+}
+
+html.mobile-app #mobileNav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.12rem;
+}
+
+#mobileNav button {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--m-muted);
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  min-height: calc(var(--mobile-nav-h) - 0.35rem);
+  min-width: 0;
+  padding: 0 0.1rem;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  border-radius: 0.75rem;
+  position: relative;
+}
+
+#mobileNav button.is-active {
+  color: var(--m-accent);
+  background: var(--m-accent-soft);
+  box-shadow: inset 0 0 0 1px rgba(26, 188, 156, 0.28);
+}
+
+#mobileNav button.is-active::before {
+  content: "";
+  position: absolute;
+  top: 0.15rem;
+  width: 1.25rem;
+  height: 0.2rem;
+  border-radius: 999px;
+  background: var(--m-accent);
+}
+
+#mobileNav button span {
+  display: block;
+  line-height: 1;
+}
+
+#mobileNav button svg {
+  display: block;
+  opacity: 0.95;
+}
+
+@media (hover: none) {
+  html.mobile-app .zero:hover {
+    text-decoration: none;
+  }
+}
+
+@media only screen and (max-height: 480px) and (orientation: landscape) {
+  :root {
+    --mobile-nav-h: 2.8rem;
+  }
+
+  html.mobile-app body.m-panel-game #resources {
+    max-height: 24vh;
+  }
+}
+
+/* CRISPR privilege panel (settings cheat UI) */
+html.mobile-app body.crispr-panel-open {
+  overflow-x: hidden !important;
+  max-width: 100%;
+}
+
+html.mobile-app .crispr-privilege-overlay.modal {
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  position: fixed !important;
+  inset: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  z-index: 9999 !important;
+}
+
+html.mobile-app .crispr-privilege-overlay .animation-content,
+html.mobile-app .crispr-privilege-overlay.modal .animation-content,
+html.mobile-app .crispr-privilege-overlay .modal-content,
+html.mobile-app .crispr-privilege-overlay.modal .modal-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+  background: #121416 !important;
+  color: #f2f4f5 !important;
+  overflow-x: hidden !important;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app .crispr-privilege-fs .animation-content,
+html.mobile-app .crispr-privilege-fs .modal-content,
+html.mobile-app .crispr-privilege-overlay.is-full-screen .animation-content,
+html.mobile-app .crispr-privilege-overlay.is-full-screen .modal-content {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  height: 100dvh;
+  height: 100%;
+  max-height: 100dvh;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  padding-top: env(safe-area-inset-top, 0) !important;
+  padding-bottom: env(safe-area-inset-bottom, 0) !important;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app #crisprPrivilegeRoot.crispr-privilege-modal,
+html.mobile-app .crispr-privilege-modal {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: none;
+  max-width: 100% !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  padding: 0.35rem max(0.45rem, env(safe-area-inset-right, 0px)) 0.45rem
+    max(0.45rem, env(safe-area-inset-left, 0px));
+  background: #121416;
+  color: #f2f4f5;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app .crispr-privilege-modal.modalBody {
+  max-height: none !important;
+}
+
+html.mobile-app .crispr-privilege-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-shrink: 0;
+  margin-bottom: 0.25rem;
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--m-border);
+}
+
+html.mobile-app .crispr-privilege-toolbar .modalTitle {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  flex: 1;
+  min-width: 0;
+}
+
+html.mobile-app .crispr-privilege-close {
+  flex-shrink: 0;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--m-card-2);
+  color: var(--m-text);
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 0;
+}
+
+html.mobile-app #crisprPrivilegePanel.crispr-privilege,
+html.mobile-app #knowledgeTraitPanel.know-trait-shop,
+html.mobile-app #knowledgeTraitPanel.crispr-privilege {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html.mobile-app .know-trait-overlay #knowledgeTraitRoot.crispr-privilege-modal {
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+html.mobile-app .know-trait-shop .crispr-privilege-balances,
+html.mobile-app .know-trait-shop .know-trait-filters,
+html.mobile-app .know-trait-shop .crispr-privilege-sub {
+  flex-shrink: 0;
+}
+
+html.mobile-app .know-trait-refresh-row {
+  flex-shrink: 0;
+  margin: 0 0 0.45rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: var(--m-radius-md);
+  background: rgba(243, 156, 18, 0.1);
+  border: 1px solid rgba(243, 156, 18, 0.25);
+}
+
+html.mobile-app .know-trait-offer-note {
+  font-size: 0.72rem;
+  color: var(--m-muted);
+  margin: 0 0 0.35rem;
+  line-height: 1.35;
+}
+
+html.mobile-app .know-trait-refresh-row .button {
+  width: 100%;
+  min-height: var(--touch-min);
+}
+
+html.mobile-app .know-trait-shop .know-trait-list.crispr-privilege-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+}
+
+html.mobile-app body.know-trait-panel-open {
+  overflow: hidden !important;
+}
+
+html.mobile-app .crispr-privilege-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+
+html.mobile-app .crispr-privilege-meta {
+  flex-shrink: 0;
+  max-width: 100%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+html.mobile-app .crispr-privilege-actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+}
+
+html.mobile-app .crispr-privilege-actions .button {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  white-space: normal;
+  line-height: 1.25;
+  height: auto;
+  min-height: 2.15rem;
+  display: flex !important;
+  align-items: center;
+  justify-content: center !important;
+  text-align: center !important;
+  box-sizing: border-box;
+  padding: 0.45rem 0.55rem !important;
+  transform: none !important;
+}
+
+html.mobile-app .crispr-privilege-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: block !important;
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding-bottom: 1.25rem;
+  touch-action: pan-y;
+}
+
+/* flex column list was shrinking every card to fit viewport (Redmi etc.) */
+html.mobile-app .crispr-privilege-list .crispr-card {
+  flex: none !important;
+  flex-shrink: 0 !important;
+  height: auto !important;
+  min-height: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-bottom: 0.5rem;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app .crispr-privilege-overlay .crispr-card-btn.button,
+html.mobile-app .crispr-privilege-overlay .crispr-privilege-actions .button,
+html.mobile-app .crispr-privilege-overlay .crispr-privilege-filters .button {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app .crispr-privilege-modal .modalTitle {
+  color: #f2f4f5;
+}
+
+html.mobile-app .crispr-privilege-sub {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  margin-bottom: 0.35rem;
+}
+
+html.mobile-app .crispr-privilege-hint {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 0.68rem;
+  margin: 0.2rem 0 0.35rem;
+}
+
+html.mobile-app .crispr-privilege-filters.hscroll {
+  flex-wrap: wrap;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  margin-bottom: 0.35rem;
+  padding-bottom: 0;
+  max-width: 100%;
+}
+
+html.mobile-app .crispr-privilege-filters .button {
+  white-space: nowrap;
+  line-height: 1.2;
+  height: auto;
+  min-height: 1.75rem;
+  padding: 0.28rem 0.5rem !important;
+  flex: 0 1 auto;
+  max-width: 100%;
+  border-radius: 999px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  background: rgba(0, 0, 0, 0.25) !important;
+  color: #d8dcde !important;
+}
+
+html.mobile-app .crispr-privilege-filters .button.is-info {
+  border-color: #1abc9c !important;
+  background: rgba(26, 188, 156, 0.15) !important;
+  color: #8fe8d8 !important;
+}
+
+html.mobile-app .crispr-privilege-overlay .button.is-small {
+  min-height: 1.85rem;
+  font-size: 0.65rem;
+  padding: 0.15rem 0.4rem;
+}
+
+html.mobile-app .crispr-card {
+  padding: 0.55rem 0.55rem 0.6rem;
+  overflow: visible;
+  position: relative;
+  z-index: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html.mobile-app .crispr-privilege-overlay .modal-content,
+html.mobile-app .crispr-privilege-overlay .animation-content {
+  pointer-events: auto;
+}
+
+html.mobile-app .crispr-privilege-overlay .modal-background {
+  pointer-events: auto;
+}
+
+.crispr-card-title {
+  font-weight: 600;
+  color: #f5d76e;
+  flex: 1;
+  min-width: 0;
+  line-height: 1.3;
+}
+
+.crispr-card-tag {
+  font-size: 0.62rem !important;
+  height: auto;
+  padding: 0.1rem 0.4rem;
+  border-radius: 0.3rem !important;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+html.mobile-app .crispr-card-tag.is-warning {
+  background: transparent !important;
+  color: #f0b45c !important;
+  border: 1px solid rgba(240, 180, 92, 0.65) !important;
+}
+
+html.mobile-app .crispr-card-tag.is-danger {
+  background: transparent !important;
+  color: #e88a8a !important;
+  border: 1px solid rgba(232, 138, 138, 0.55) !important;
+}
+
+.crispr-card-line,
+.crispr-card-desc {
+  font-size: 0.72rem;
+  line-height: 1.38;
+  margin: 0.28rem 0 0;
+  color: #cdd3d5;
+}
+
+.crispr-card-effects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.35rem 0 0.1rem;
+}
+
+.crispr-effect-tag {
+  font-size: 0.66rem;
+  line-height: 1.25;
+  padding: 0.12rem 0.42rem;
+  border-radius: 0.35rem;
+  border: 1px solid rgba(72, 145, 220, 0.55);
+  background: rgba(52, 120, 190, 0.14);
+  color: #a8cff0;
+  max-width: 100%;
+  box-sizing: border-box;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.crispr-card-req {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  color: #9aa3a6;
+  margin: 0.35rem 0 0.15rem;
+  max-width: 100%;
+}
+
+.crispr-card-req > span:last-child {
+  min-width: 0;
+  flex: 1;
+  word-break: break-word;
+}
+
+.crispr-req-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border: 1px solid #888;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+html.mobile-app .crispr-card-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  max-width: 100%;
+}
+
+.crispr-card-foot {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.45rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.crispr-card-foot .crispr-card-cost {
+  font-size: 0.72rem;
+  color: #1abc9c;
+  margin: 0;
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.35;
+  word-break: break-word;
+}
+
+html.mobile-app .crispr-card-foot .crispr-card-cost {
+  width: 100%;
+  flex: none;
+}
+
+html.mobile-app .crispr-card-btn.button {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex: none;
+  min-height: 2rem !important;
+  height: auto !important;
+  margin: 0 !important;
+  pointer-events: auto !important;
+  touch-action: manipulation;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem !important;
+  padding: 0.4rem 0.5rem !important;
+  white-space: normal !important;
+  overflow: visible !important;
+  border-radius: 0.45rem !important;
+  line-height: 1.25;
+  box-sizing: border-box;
+}
+
+html.mobile-app .crispr-privilege-overlay .button {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+}
+
+html.mobile-app .crispr-card-btn.button.is-dark[disabled] {
+  background: #3a4044 !important;
+  border-color: #4a5256 !important;
+  color: #a8afb2 !important;
+  opacity: 1 !important;
+}
+
+html.mobile-app .crispr-card-btn.button[disabled] {
+  opacity: 0.65;
+  pointer-events: none !important;
+}
+
+html.mobile-app .crispr-privilege-overlay .crispr-card-btn.button.is-success {
+  background-color: #1abc9c !important;
+  border-color: #1abc9c !important;
+  color: #0d1a18 !important;
+}
+
+html.mobile-app .crispr-privilege-overlay .crispr-card-btn.button.is-warning {
+  background-color: #e67e22 !important;
+  border-color: #e67e22 !important;
+  color: #1a1008 !important;
+}
+
+.crispr-privilege-overlay .modal-content {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin: 0 !important;
+}
+
+.crispr-privilege-modal {
+  max-height: min(88vh, 720px);
+  padding: 0.5rem 0.65rem 1rem;
+}
+
+.crispr-privilege-sub {
+  font-size: 0.8rem;
+  color: var(--m-muted, #9aa3a6);
+  margin-bottom: 0.5rem;
+}
+
+.crispr-privilege-balances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  margin-bottom: 0.35rem;
+}
+
+.crispr-privilege-hint {
+  font-size: 0.72rem;
+  color: var(--m-muted, #9aa3a6);
+  margin: 0.35rem 0 0.5rem;
+  line-height: 1.35;
+}
+
+.crispr-privilege-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.55rem;
+}
+
+.crispr-privilege-filters .button {
+  font-size: 0.68rem;
+  padding: 0.2rem 0.45rem;
+  height: auto;
+}
+
+.crispr-privilege-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  margin: 0.4rem 0;
+}
+
+.crispr-privilege-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.crispr-card {
+  background: var(--m-card, #1a1e20);
+  border: 1px solid var(--m-border, rgba(255, 255, 255, 0.08));
+  border-radius: 8px;
+  padding: 0.55rem 0.65rem;
+  color: #f2f4f5;
+}
+
+html.mobile-app .crispr-privilege-modal .crispr-card {
+  background: #2a3032;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+html.mobile-app .crispr-privilege-modal .crispr-card-desc {
+  color: #cdd3d5;
+}
+
+html.mobile-app .crispr-privilege-modal .crispr-card-cost {
+  color: #1abc9c;
+}
+
+html.mobile-app .crispr-privilege-modal .crispr-privilege-sub,
+html.mobile-app .crispr-privilege-modal .crispr-privilege-hint {
+  color: #9aa3a6;
+}
+
+html.mobile-app .crispr-privilege-modal .button[disabled] {
+  opacity: 0.85;
+}
+
+.crispr-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-weight: 600;
+}
+
+.crispr-card-head .tag {
+  flex-shrink: 0;
+  font-size: 0.65rem;
+}
+
+.crispr-card-desc {
+  font-size: 0.75rem;
+  margin: 0.35rem 0;
+  opacity: 0.9;
+  line-height: 1.35;
+}
+
+.crispr-card-cost {
+  font-size: 0.78rem;
+  color: #1abc9c;
+  margin-bottom: 0.35rem;
+}
+
+.crispr-open-privilege {
+  width: 100%;
+  margin: 0.35rem 0;
+}
+
+/* ~Redmi Note 13 Pro+ and similar (393×873 CSS px, 19.5:9) */
+@media screen and (max-width: 430px) {
+  html.mobile-app .crispr-privilege-modal {
+    padding-left: max(0.4rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.4rem, env(safe-area-inset-right, 0px));
+  }
+
+  html.mobile-app .crispr-privilege-toolbar .modalTitle {
+    font-size: 0.88rem;
+  }
+
+  html.mobile-app .crispr-privilege-actions .button,
+  html.mobile-app .crispr-card-btn.button {
+    font-size: 0.72rem !important;
+  }
+
+  html.mobile-app .crispr-card-title {
+    font-size: 0.82rem;
+  }
+
+  html.mobile-app .crispr-privilege-filters .button {
+    font-size: 0.62rem !important;
+    padding: 0.25rem 0.42rem !important;
+  }
+
+  html.mobile-app .equip-overlay .button.is-small,
+  html.mobile-app #equipmentPanel .button.is-small {
+    font-size: 0.82rem !important;
+    min-height: var(--touch-min);
+  }
+}
+
+html.mobile-app .equip-tools .equip-settings-note {
+  font-size: 0.75rem;
+  color: var(--m-muted);
+  margin: 0.25rem 0 0.45rem;
+  line-height: 1.35;
+}
+
+html.mobile-app .equip-tools .mobile-wiki-hint {
+  display: none;
+}
+
+html.mobile-app body.m-panel-settings .equip-tools .mobile-wiki-hint {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+html.mobile-app .equip-hub-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+html.mobile-app .equip-hub-tabs .button {
+  width: 100%;
+  justify-content: center;
+  margin: 0 !important;
+}
+
+/* Relic hub: larger tap targets (overrides privilege overlay .is-small shrink) */
+html.mobile-app .equip-overlay.crispr-privilege-overlay .button,
+html.mobile-app #equipmentPanel .button {
+  min-height: var(--touch-min);
+  font-size: 0.88rem !important;
+  padding: 0.55rem 0.85rem !important;
+  line-height: 1.35;
+  border-radius: 0.55rem !important;
+  height: auto;
+}
+
+html.mobile-app .equip-overlay.crispr-privilege-overlay .button.is-small,
+html.mobile-app #equipmentPanel .button.is-small {
+  min-height: var(--touch-min);
+  font-size: 0.85rem !important;
+  padding: 0.5rem 0.75rem !important;
+}
+
+html.mobile-app .equip-hub-tabs .button {
+  flex: 1 1 0;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+html.mobile-app .equip-hub-tabs .button.is-small {
+  font-size: 0.86rem !important;
+}
+
+html.mobile-app .equip-forge-actions .button,
+html.mobile-app #equipmentPanel .button.is-primary {
+  min-height: calc(var(--touch-min) + 0.1rem);
+}
+
+html.mobile-app #equipmentPanel .equip-tab > .button.is-primary {
+  width: 100%;
+  font-size: 0.92rem !important;
+  margin-top: 0.35rem;
+}
+
+html.mobile-app .equip-dust-shop .button {
+  flex: 1 1 calc(50% - 0.35rem);
+  min-width: calc(50% - 0.35rem);
+  justify-content: center;
+  text-align: center;
+  white-space: normal;
+}
+
+html.mobile-app .equip-mode-row .button {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+html.mobile-app .equip-dungeon-actions {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.45rem;
+}
+
+html.mobile-app .equip-dungeon-actions .button {
+  width: 100%;
+  justify-content: center;
+}
+
+html.mobile-app .equip-bag-row .button,
+html.mobile-app .equip-affix-lock-row .button {
+  flex-shrink: 0;
+  min-width: 4.5rem;
+}
+
+html.mobile-app .equip-slot-card .button {
+  width: 100%;
+  margin-top: 0.35rem;
+}
+
+html.mobile-app .equip-overlay .crispr-privilege-close {
+  width: 2.75rem;
+  height: 2.75rem;
+  font-size: 1.5rem;
+}
+
+html.mobile-app .equip-tab {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.5rem;
+}
+
+html.mobile-app .equip-subhead {
+  font-size: 0.78rem;
+  color: #f5d76e;
+  margin: 0.5rem 0 0.35rem;
+}
+
+html.mobile-app .equip-muted,
+html.mobile-app .equip-power-note {
+  font-size: 0.72rem;
+  color: #9aa3a6;
+  line-height: 1.35;
+}
+
+html.mobile-app .equip-mats {
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  font-size: 0.72rem;
+  margin-bottom: 0.45rem;
+}
+
+html.mobile-app .equip-slot-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+}
+
+html.mobile-app .equip-affix-list {
+  margin: 0.2rem 0 0;
+  padding-left: 1rem;
+  font-size: 0.62rem;
+  color: #1abc9c;
+  line-height: 1.35;
+}
+
+html.mobile-app .equip-bag-text small {
+  color: #7f8c8d;
+  font-size: 0.62rem;
+}
+
+html.mobile-app .equip-dust-shop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-bottom: 0.5rem;
+}
+
+html.mobile-app .equip-deep-toggle {
+  display: block;
+  font-size: 0.72rem;
+  margin: 0.35rem 0 0.5rem;
+  color: #bdc3c7;
+}
+
+html.mobile-app #mobileNav button span {
+  font-size: 0.62rem;
+}
+
+html.mobile-app .equip-slot-card.is-pending-target {
+  border-color: rgba(243, 156, 18, 0.65);
+  box-shadow: 0 0 0 1px rgba(243, 156, 18, 0.35);
+}
+
+html.mobile-app .equip-slot-card,
+html.mobile-app .equip-dungeon-card {
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.5rem;
+  background: #2a3032;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.72rem;
+}
+
+html.mobile-app .equip-bag-row,
+html.mobile-app .equip-run-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  font-size: 0.72rem;
+}
+
+html.mobile-app .equip-bag-row.is-selected {
+  background: rgba(26, 188, 156, 0.12);
+}
+
+html.mobile-app .equip-forge-actions {
+  margin: 0.5rem 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+html.mobile-app .equip-cost {
+  width: 100%;
+  font-size: 0.7rem;
+  color: #1abc9c;
+}
+
+html.mobile-app .equip-set-panel {
+  margin: 0.35rem 0 0.5rem;
+  padding: 0.4rem 0.5rem;
+  border-radius: 6px;
+  background: rgba(241, 196, 15, 0.08);
+  border: 1px solid rgba(241, 196, 15, 0.2);
+}
+
+html.mobile-app .know-trait-effect,
+html.mobile-app .know-trait-effect-next {
+  font-size: 0.82rem;
+  line-height: 1.35;
+  margin: 0.25rem 0 0.15rem;
+}
+
+html.mobile-app .equip-item-stat,
+html.mobile-app .equip-spirit-stats {
+  font-size: 0.78rem;
+  line-height: 1.35;
+}
+
+html.mobile-app .equip-item-meta {
+  font-size: 0.75rem;
+}
+
+html.mobile-app .equip-spirit-line {
+  font-size: 0.72rem;
+  margin: 0.15rem 0;
+}
+
+html.mobile-app .equip-spirit-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+}
+
+html.mobile-app .equip-spirit-card {
+  padding: 0.5rem 0.55rem;
+  border-radius: 0.55rem;
+  background: rgba(26, 188, 156, 0.08);
+  border: 1px solid rgba(26, 188, 156, 0.22);
+}
+
+html.mobile-app .equip-spirit-card-title {
+  font-size: 0.82rem;
+  color: #f5d76e;
+  font-weight: 600;
+}
+
+html.mobile-app .equip-spirit-tags {
+  font-size: 0.65rem;
+  color: #9aa3a6;
+  margin: 0.15rem 0;
+}
+
+html.mobile-app .equip-set-line {
+  font-size: 0.68rem;
+  margin: 0.15rem 0;
+  color: #f1c40f;
+}
+
+html.mobile-app .equip-affix-lock-list {
+  width: 100%;
+  margin: 0.25rem 0;
+}
+
+html.mobile-app .equip-affix-lock-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.68rem;
+  margin: 0.2rem 0;
+}
+
+html.mobile-app .equip-dungeon-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.35rem;
+}
+
+html.mobile-app .equip-hook-panel {
+  margin: 0.35rem 0;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(46, 204, 113, 0.08);
+  border: 1px solid rgba(46, 204, 113, 0.2);
+}
+
+html.mobile-app .equip-hook-line {
+  margin: 0.12rem 0;
+  font-size: 0.65rem;
+}
+
+html.mobile-app .equip-mutation-banner {
+  font-size: 0.68rem;
+  line-height: 1.35;
+  margin: 0.35rem 0;
+  padding: 0.35rem 0.45rem;
+  border-radius: 6px;
+  background: rgba(155, 89, 182, 0.12);
+  border: 1px solid rgba(155, 89, 182, 0.25);
+}
+
+html.mobile-app .equip-mode-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin: 0.25rem 0;
+}
+
+html.mobile-app .equip-mode-hint {
+  margin-bottom: 0.45rem;
+}
+
+html.mobile-app .equip-dungeon-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin: 0.2rem 0;
+}
+
+html.mobile-app .equip-tag-chip {
+  font-size: 0.62rem;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  background: rgba(52, 152, 219, 0.15);
+  color: #5dade2;
+}
+
+html.mobile-app .know-trait-tools .know-trait-settings-note {
+  font-size: 0.75rem;
+  color: var(--m-muted);
+  margin: 0.25rem 0 0.45rem;
+  line-height: 1.35;
+}
+
+html.mobile-app .know-trait-meta {
+  font-size: 0.68rem;
+  color: #9aa3a6;
+  margin: 0.2rem 0;
+}
+
+html.mobile-app .know-trait-cost {
+  font-size: 0.72rem;
+  color: #1abc9c;
+}
+
+html.mobile-app .know-trait-list .know-trait-card {
+  margin-bottom: 0.45rem;
+}
+
+html.mobile-app .reset-relic-carry-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.35rem 0;
+}
+
+html.mobile-app .reset-relic-carry-list .button {
+  width: 100%;
+  justify-content: flex-start;
+  text-align: left;
+  white-space: normal;
+  min-height: var(--touch-min);
+}
+
+html.mobile-app .reset-relic-carry-clear {
+  margin-top: 0.35rem;
+  width: 100%;
+}
+
+html.mobile-app .reset-reward-tools .reset-reward-mult-note {
+  font-size: 0.75rem;
+  color: var(--m-muted);
+  margin: 0.25rem 0 0.45rem;
+  line-height: 1.35;
+}
+
+html.mobile-app .reset-reward-overlay .reset-reward-modal,
+html.mobile-app #resetRewardRoot.reset-reward-modal {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-width: 100% !important;
+  width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box !important;
+}
+
+html.mobile-app #resetRewardPanel.reset-reward-panel {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+html.mobile-app .reset-dash-toolbar .reset-dash-brand {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+html.mobile-app .reset-dash-brand-en {
+  color: #f5d76e;
+  margin-right: 0.35rem;
+  font-size: 0.9rem;
+}
+
+html.mobile-app .reset-dash-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0.35rem 0.15rem 0.5rem;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html.mobile-app .reset-dash-tabs .button {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 0.62rem !important;
+  padding: 0.3rem 0.4rem !important;
+  white-space: normal;
+  line-height: 1.25;
+  height: auto !important;
+}
+
+html.mobile-app .reset-dash-view {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 0.75rem;
+}
+
+html.mobile-app .reset-dash-hero,
+html.mobile-app .reset-dash-card {
+  margin: 0 0.1rem 0.5rem;
+  padding: 0.65rem 0.7rem;
+  border-radius: 0.65rem;
+  background: #2a3032;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+html.mobile-app .reset-dash-hero-title {
+  font-size: 0.78rem;
+  color: #bdc3c7;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-dash-hero-value {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #1abc9c;
+  line-height: 1.15;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-dash-hero-value span {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ecf0f1;
+}
+
+html.mobile-app .reset-dash-hero-sub,
+html.mobile-app .reset-dash-status,
+html.mobile-app .reset-dash-progress {
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: #95a5a6;
+  margin-bottom: 0.35rem;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-dash-status {
+  color: #f39c12;
+}
+
+html.mobile-app .reset-dash-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.65rem;
+  font-size: 0.7rem;
+  color: #bdc3c7;
+  margin-bottom: 0.4rem;
+}
+
+html.mobile-app .reset-dash-checklist {
+  list-style: none;
+  margin: 0.45rem 0 0;
+  padding: 0;
+  font-size: 0.72rem;
+}
+
+html.mobile-app .reset-dash-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 0.22rem 0;
+  color: #7f8c8d;
+}
+
+html.mobile-app .reset-dash-checklist li.is-done {
+  color: #2ecc71;
+}
+
+html.mobile-app .reset-dash-check {
+  flex: 0 0 auto;
+  width: 1rem;
+  text-align: center;
+}
+
+html.mobile-app .reset-dash-card-title {
+  font-weight: 600;
+  font-size: 0.82rem;
+  color: #f5d76e;
+  margin-bottom: 0.4rem;
+}
+
+html.mobile-app .reset-dash-holding-main {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.82rem;
+  margin-bottom: 0.35rem;
+}
+
+html.mobile-app .reset-dash-holding-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  font-size: 0.72rem;
+  color: #1abc9c;
+  margin-bottom: 0.35rem;
+}
+
+html.mobile-app .reset-dash-holding-note,
+html.mobile-app .reset-dash-muted {
+  font-size: 0.68rem;
+  line-height: 1.45;
+  color: #95a5a6;
+  margin: 0;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-dash-gains-lg {
+  font-size: 0.8rem;
+  color: #1abc9c;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-dash-subhead {
+  font-size: 0.78rem;
+  color: #bdc3c7;
+  margin: 0.15rem 0.35rem 0.4rem;
+}
+
+html.mobile-app .reset-dash-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+html.mobile-app .reset-dash-chip {
+  display: inline-block;
+  padding: 0.28rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.65rem;
+  background: rgba(26, 188, 156, 0.15);
+  border: 1px solid rgba(26, 188, 156, 0.35);
+  color: #ecf0f1;
+  max-width: 100%;
+  word-break: break-word;
+}
+
+html.mobile-app .reset-reward-inner {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 0 0.15rem;
+}
+
+html.mobile-app .reset-reward-hint,
+html.mobile-app .reset-reward-note {
+  font-size: 0.72rem;
+  color: #9aa3a6;
+  line-height: 1.35;
+  margin: 0 0 0.35rem;
+}
+
+html.mobile-app .reset-reward-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  display: block;
+}
+
+html.mobile-app .reset-reward-row {
+  padding: 0.5rem 0.55rem;
+  margin-bottom: 0.45rem;
+  border-radius: 0.55rem;
+  background: #2a3032;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-sizing: border-box;
+  max-width: 100%;
+}
+
+html.mobile-app .reset-reward-title {
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: #f5d76e;
+  margin-bottom: 0.25rem;
+}
+
+html.mobile-app .reset-reward-gains {
+  font-size: 0.74rem;
+  line-height: 1.4;
+  color: #1abc9c;
+  word-break: break-word;
+}
+
+.reset-reward-row {
+  padding: 0.55rem 0.65rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: var(--m-card, #1a1e20);
+  border: 1px solid var(--m-border, rgba(255, 255, 255, 0.08));
+}
+
+.reset-reward-title {
+  font-weight: 600;
+  color: #f5d76e;
+  margin-bottom: 0.25rem;
+}
+
+.reset-reward-gains {
+  color: #1abc9c;
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+html:not(.mobile-app) .crispr-privilege-modal {
+  max-height: 80vh;
+}

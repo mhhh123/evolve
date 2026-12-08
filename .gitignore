@@ -1,0 +1,25 @@
+*~
+*#
+.env
+.env.*
+update.*.json
+strings/last-strings.json
+node_modules/
+docs/
+dist/
+*.map
+
+# Android build artifacts
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+
+# APK / screenshots (rebuild locally)
+*.apk
+android-screen.png
+phone-screen.png
+
+# Editor / OS
+.DS_Store
+Thumbs.db
