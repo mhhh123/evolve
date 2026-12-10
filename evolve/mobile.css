@@ -3005,3 +3005,62 @@ html.mobile-app .leftColumn .race.colHeader .power * {
     min-height: 1.8rem;
   }
 }
+
+
+/* ===== Mobile UI · Phase 5: nested civilization navigation ===== */
+/* Compact, clearly grouped sub-navigation for research, city and civic screens. */
+html.mobile-app .resTabs > .tabs {
+  padding: 0.18rem 0.08rem 0.38rem;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: 0.5rem;
+  scroll-snap-type: x proximity;
+}
+
+html.mobile-app .resTabs > .tabs ul {
+  align-items: stretch;
+  gap: 0.3rem;
+}
+
+html.mobile-app .resTabs > .tabs li {
+  scroll-snap-align: start;
+}
+
+html.mobile-app .resTabs > .tabs a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.2rem;
+  padding: 0.38rem 0.68rem !important;
+  font-size: 0.76rem !important;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.005em;
+  border-radius: 0.62rem !important;
+  border-color: rgba(148, 190, 183, 0.12) !important;
+  background: rgba(255, 255, 255, 0.025) !important;
+  transition: color 140ms ease, background-color 140ms ease, border-color 140ms ease;
+}
+
+html.mobile-app .resTabs > .tabs li.is-active a {
+  color: #72e2c8 !important;
+  border-color: rgba(80, 218, 187, 0.5) !important;
+  background: linear-gradient(180deg, rgba(26, 188, 156, 0.2), rgba(26, 188, 156, 0.09)) !important;
+  box-shadow: inset 0 -2px 0 rgba(80, 218, 187, 0.72);
+}
+
+html.mobile-app .resTabs > .tabs a:focus-visible {
+  outline: 2px solid rgba(80, 218, 187, 0.9);
+  outline-offset: 2px;
+}
+
+html.mobile-app .resTabs .tab-content {
+  padding-top: 0.12rem;
+}
+
+@media (max-width: 360px) {
+  html.mobile-app .resTabs > .tabs a {
+    min-height: 2.1rem;
+    padding: 0.34rem 0.56rem !important;
+    font-size: 0.72rem !important;
+  }
+}
