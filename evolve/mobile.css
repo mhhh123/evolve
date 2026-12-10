@@ -2931,3 +2931,77 @@ html.mobile-app #resources > .resource.res-capped .count {
     min-height: 3.15rem;
   }
 }
+
+
+/* ===== Mobile UI · Phase 4: civilization status header ===== */
+/* Give the existing race name, morale and power fields a clearer status-dashboard hierarchy. */
+html.mobile-app .leftColumn .race.colHeader {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.42rem 0.65rem;
+  padding: 0.7rem 0.75rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(26, 188, 156, 0.13), transparent 62%),
+    linear-gradient(145deg, #252d2f 0%, #191f21 78%);
+}
+
+html.mobile-app .leftColumn .race.colHeader .name {
+  flex: 1 1 100%;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
+  color: #f1f7f5;
+}
+
+html.mobile-app .leftColumn .race.colHeader .morale-contain,
+html.mobile-app .leftColumn .race.colHeader .power {
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 0;
+  min-height: 2rem;
+  margin: 0;
+  padding: 0.35rem 0.55rem;
+  border: 1px solid rgba(148, 190, 183, 0.13);
+  border-radius: 0.58rem;
+  background: rgba(8, 13, 14, 0.28);
+  text-align: left;
+  font-size: 0.73rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+html.mobile-app .leftColumn .race.colHeader .morale-contain {
+  border-left: 2px solid rgba(80, 218, 187, 0.65);
+}
+
+html.mobile-app .leftColumn .race.colHeader .power {
+  border-left: 2px solid rgba(241, 196, 15, 0.65);
+}
+
+html.mobile-app .leftColumn .race.colHeader .morale-contain *,
+html.mobile-app .leftColumn .race.colHeader .power * {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 360px) {
+  html.mobile-app .leftColumn .race.colHeader {
+    gap: 0.35rem;
+    padding: 0.6rem;
+  }
+
+  html.mobile-app .leftColumn .race.colHeader .morale-contain,
+  html.mobile-app .leftColumn .race.colHeader .power {
+    flex-basis: 100%;
+    min-height: 1.8rem;
+  }
+}
