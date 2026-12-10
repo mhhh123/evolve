@@ -3433,3 +3433,46 @@ html.mobile-app #government .taxRate {
   flex-wrap: wrap;
   gap: 0.35rem 0.5rem;
 }
+
+
+/* ===== Mobile UI · Achievements and codex screens ===== */
+html.mobile-app #achievePanel,
+html.mobile-app #perksPanel,
+html.mobile-app #statsPanel {
+  min-width: 0;
+}
+html.mobile-app #achievePanel .achievement,
+html.mobile-app #perksPanel .achievement {
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  min-width: 0;
+  margin: 0 0 0.42rem;
+  padding: 0.55rem 0.62rem;
+  border: 1px solid rgba(148, 190, 183, 0.12);
+  border-radius: 0.68rem;
+  background: rgba(255, 255, 255, 0.025);
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+html.mobile-app #achievePanel .achievement > span:first-child,
+html.mobile-app #perksPanel .achievement > span:first-child {
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+html.mobile-app #achievePanel .achievement > span:not(:first-child),
+html.mobile-app #perksPanel .achievement > span:not(:first-child) {
+  color: #c2cfcc;
+  font-size: 0.73rem;
+}
+html.mobile-app #statsPanel > div {
+  min-width: 0;
+  margin: 0.25rem 0;
+  padding: 0.42rem 0.55rem;
+  border-radius: 0.55rem;
+  background: rgba(255, 255, 255, 0.025);
+  overflow-wrap: anywhere;
+}
+html.mobile-app #achievePanel .flair {
+  margin: 0.15rem 0 0;
+}
