@@ -3148,3 +3148,108 @@ html.mobile-app .main .content .action span.oldTech {
     line-height: 1.24;
   }
 }
+
+
+/* ===== Mobile UI · Final pass: viewport, safe areas and navigation polish ===== */
+/* Keep viewport sizing correct on browsers with dynamic browser chrome. */
+html.mobile-app .main {
+  height: 100vh;
+  min-height: 0;
+}
+
+html.mobile-app body.m-panel-log #sideQueue .msgQueue {
+  height: calc(100vh - 8rem) !important;
+}
+
+@supports (height: 100dvh) {
+  html.mobile-app .main {
+    height: 100dvh;
+  }
+
+  html.mobile-app body.m-panel-log #sideQueue .msgQueue {
+    height: calc(100dvh - 8rem) !important;
+  }
+}
+
+/* Prevent long secondary navigation labels from shrinking or wrapping unpredictably. */
+html.mobile-app .resTabs > .tabs {
+  min-width: 0;
+  overflow: hidden;
+}
+
+html.mobile-app .resTabs > .tabs ul {
+  display: flex;
+  flex-wrap: nowrap;
+  min-width: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app .resTabs > .tabs ul::-webkit-scrollbar {
+  display: none;
+}
+
+html.mobile-app .resTabs > .tabs li {
+  flex: 0 0 auto;
+}
+
+/* Safe-area-aware horizontal gutters on notched phones. */
+html.mobile-app .main {
+  padding-left: max(0.55rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.55rem, env(safe-area-inset-right, 0px));
+}
+
+html.mobile-app #mobileNav {
+  padding-left: max(0.4rem, env(safe-area-inset-left, 0px));
+  padding-right: max(0.4rem, env(safe-area-inset-right, 0px));
+}
+
+/* Keep common controls readable and reachable without making cards excessively tall. */
+html.mobile-app .main .content input,
+html.mobile-app .main .content select,
+html.mobile-app .main .content textarea,
+html.mobile-app body.m-panel-settings #settings input,
+html.mobile-app body.m-panel-settings #settings select,
+html.mobile-app body.m-panel-settings #settings textarea {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+html.mobile-app .main .content .button,
+html.mobile-app body.m-panel-settings #settings .button {
+  touch-action: manipulation;
+}
+
+html.mobile-app .main .content table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app .main .content img,
+html.mobile-app .main .content canvas,
+html.mobile-app .main .content video {
+  max-width: 100%;
+}
+
+@media (max-width: 360px) {
+  html.mobile-app .topBar {
+    gap: 0.16rem;
+    padding-left: max(0.4rem, env(safe-area-inset-left, 0px));
+    padding-right: max(0.4rem, env(safe-area-inset-right, 0px));
+  }
+
+  html.mobile-app .topBar .topBarPauseBtn {
+    min-width: 2.15rem;
+    padding-left: 0.38rem;
+    padding-right: 0.38rem;
+  }
+
+  html.mobile-app #mobileNav button {
+    font-size: 0.62rem;
+  }
+}
