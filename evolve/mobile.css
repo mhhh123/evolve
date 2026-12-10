@@ -3064,3 +3064,87 @@ html.mobile-app .resTabs .tab-content {
     font-size: 0.72rem !important;
   }
 }
+
+
+/* ===== Mobile UI · Phase 6: action card readability ===== */
+/* Make available, highlighted, and resource-gated actions easier to scan at a glance. */
+html.mobile-app .main .content .action {
+  min-height: 2.75rem;
+  padding: 0.1rem;
+  border-color: rgba(148, 190, 183, 0.15);
+}
+
+html.mobile-app .main .content .action .aTitle {
+  padding-right: 2.15rem;
+  line-height: 1.28;
+  overflow-wrap: anywhere;
+}
+
+html.mobile-app .main .content .action.hl {
+  border-left: 3px solid #50dabb;
+  padding-left: 0.08rem;
+}
+
+html.mobile-app .main .content .action.hl .aTitle {
+  color: #e6fff7;
+}
+
+html.mobile-app .main .content .action.cna,
+html.mobile-app .main .content .action.cnam {
+  border-style: dashed;
+  border-color: rgba(190, 198, 198, 0.16);
+  background: linear-gradient(145deg, rgba(35, 39, 40, 0.72), rgba(25, 29, 30, 0.78));
+}
+
+html.mobile-app .main .content .action.cna a.button,
+html.mobile-app .main .content .action.cnam a.button {
+  color: rgba(220, 226, 227, 0.76);
+}
+
+html.mobile-app .main .content .action.cna .count,
+html.mobile-app .main .content .action.cnam .count {
+  color: #c2c9c8;
+  background: rgba(150, 160, 160, 0.1);
+  border-color: rgba(190, 198, 198, 0.12);
+}
+
+html.mobile-app .main .content .action .special,
+html.mobile-app .main .content .action .on,
+html.mobile-app .main .content .action .off {
+  min-width: 1.55rem;
+  min-height: 1.55rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: manipulation;
+}
+
+html.mobile-app .main .content .action .repair {
+  margin: 0.18rem 0.42rem 0.28rem;
+}
+
+html.mobile-app .main .content .action .repair .progress {
+  height: 0.28rem;
+  margin: 0;
+}
+
+html.mobile-app .main .content .action span.oldTech {
+  color: #aeb8b7;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 0.76rem;
+  line-height: 1.25;
+}
+
+@media (max-width: 380px) {
+  html.mobile-app .main .content .action {
+    width: calc(50% - 0.18rem) !important;
+    max-width: calc(50% - 0.18rem) !important;
+    margin-left: 0.08rem !important;
+    margin-right: 0.08rem !important;
+  }
+
+  html.mobile-app .main .content .action .aTitle {
+    font-size: 0.74rem;
+    line-height: 1.24;
+  }
+}
