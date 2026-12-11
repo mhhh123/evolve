@@ -3556,3 +3556,54 @@ html.mobile-app #civics .job .job_label .count.has-text-success {
   background: rgba(72, 199, 142, 0.11) !important;
   border-color: rgba(72, 199, 142, 0.28) !important;
 }
+
+
+/* Relic inventory tools: compact controls and readable comparison rows. */
+html.mobile-app #equipmentPanel .equip-bag-tools {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr);
+  gap: 0.4rem;
+  margin: 0.45rem 0 0.65rem;
+}
+html.mobile-app #equipmentPanel .equip-bag-tools input,
+html.mobile-app #equipmentPanel .equip-bag-tools select {
+  width: 100%;
+  min-width: 0;
+  min-height: 2.25rem;
+  font-size: 0.78rem;
+}
+html.mobile-app #equipmentPanel .equip-bag-tools button {
+  grid-column: 1 / -1;
+  min-height: 2.25rem;
+}
+html.mobile-app #equipmentPanel .equip-bag-select {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  font-size: 0.72rem;
+}
+html.mobile-app #equipmentPanel .equip-bag-select input {
+  margin: 0;
+}
+html.mobile-app #equipmentPanel .equip-compare-panel {
+  margin: 0.55rem 0;
+  padding: 0.55rem;
+  border: 1px solid rgba(120, 170, 190, 0.2);
+  border-radius: 0.65rem;
+  background: rgba(90, 140, 160, 0.06);
+}
+html.mobile-app #equipmentPanel .equip-compare-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.18rem;
+  padding: 0.42rem 0;
+  border-top: 1px solid rgba(148, 190, 183, 0.10);
+  overflow-wrap: anywhere;
+  font-size: 0.75rem;
+}
+html.mobile-app #equipmentPanel .equip-compare-row small,
+html.mobile-app #equipmentPanel .equip-compare-row span {
+  color: #aebdb9;
+  font-size: 0.7rem;
+}
