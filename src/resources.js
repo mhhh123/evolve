@@ -958,7 +958,7 @@ function loadResource(name,wiki,max,rate,tradable,stackable,color){
     
     let infopops = false;
     if (rate !== 0 || (max === -1 && rate === 0 && global.race['no_craft']) || name === 'Scarletite' || name === 'Quantium'){
-        res_container.append($(`<span id="inc${name}" class="diff" :aria-label="resRate('${name}')">{{ diff | diffSize }} /s</span>`));
+        res_container.append($(`<span id="inc${name}" class="diff" :class="{ 'is-consuming': diff < 0, 'is-producing': diff > 0, 'is-stable': diff === 0 }" :aria-label="resRate('${name}')">{{ diff | diffSize }} /s</span>`));
     }
     else if (max === -1 && !global.race['no_craft'] && name !== 'Scarletite' && name !== 'Quantium'){
         let craft = $('<span class="craftable"></span>');
@@ -972,7 +972,7 @@ function loadResource(name,wiki,max,rate,tradable,stackable,color){
         infopops = true;
     }
     else if(global.race['fasting'] && name === global.race.species){
-        res_container.append($(`<span id="inc${name}" class="diff" :aria-label="resRate('${name}')">{{ diff | diffSize }}</span>`));
+        res_container.append($(`<span id="inc${name}" class="diff" :class="{ 'is-consuming': diff < 0, 'is-producing': diff > 0, 'is-stable': diff === 0 }" :aria-label="resRate('${name}')">{{ diff | diffSize }}</span>`));
     }
     else {
         res_container.append($(`<span></span>`));
