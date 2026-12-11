@@ -3512,3 +3512,9 @@ html.mobile-app #resources > .resource > .diff.is-stable {
   border-radius: 0.35rem;
   padding: 0.12rem 0.32rem;
 }
+
+
+/* Hide the empty worker-control shell (e.g. the default-assignment job row). */
+html.mobile-app #civics .job > .controls:empty {
+  display: none !important;
+}
