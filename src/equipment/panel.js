@@ -33,7 +33,9 @@ import {
     previewExpeditionTiming,
     setResetCarryUid,
     getResetCarryUid,
-    imbueSpirit
+    imbueSpirit,
+    engraveAffix,
+    awakenRelic
 } from './system.js';
 
 function equipHubLog(msg, color){
@@ -170,9 +172,10 @@ function bindPanel(){
                     <h4 class="equip-subhead">${loc('equip_set_title')}</h4>
                     <p v-for="(line, si) in setBonusLines" :key="'set-' + si" class="equip-set-line">{{ line }}</p>
                 </div>
-                <div v-if="affixResonanceLines.length" class="equip-resonance-panel">
-                    <h4 class="equip-subhead">同词缀共鸣</h4>
+                <div v-if="affixResonanceLines.length || affixComboLines.length" class="equip-resonance-panel">
+                    <h4 class="equip-subhead">词缀共鸣与组合技</h4>
                     <p v-for="(line, ri) in affixResonanceLines" :key="'resonance-' + ri" class="equip-resonance-line">{{ line }}</p>
+                    <p v-for="(line, ci) in affixComboLines" :key="'combo-' + ci" class="equip-combo-line">{{ line }}</p>
                 </div>
                 <h4 class="equip-subhead">${loc('equip_slots_title')}</h4>
                 <div class="equip-slot-grid">
@@ -234,6 +237,8 @@ function bindPanel(){
                     <p v-if="forgeItem.enhancePowerPct > 0" class="equip-muted equip-item-stat">{{ enhancePowerLine(forgeItem) }}</p>
                     <p v-if="forgeItem.spiritName" class="has-text-warning">✦ {{ forgeItem.spiritName }}</p>
                     <p v-if="forgeItem.spiritStats" class="has-text-info equip-spirit-stats">{{ forgeItem.spiritStats }}</p>
+                    <p v-if="forgeItem.awakened" class="has-text-success equip-muted">✦ 已觉醒：词缀效果提升 6%</p>
+                    <button v-else type="button" class="button is-warning is-small" @click="doAwaken">遗物觉醒</button>
                     <div v-if="equippedCompareItems.length" class="equip-compare-panel">
                         <h5 class="equip-subhead">已装备遗物对比</h5>
                         <div v-for="s in equippedCompareItems" :key="'compare-' + s.index" class="equip-compare-row">
@@ -248,8 +253,9 @@ function bindPanel(){
                     <label class="equip-deep-toggle"><input type="checkbox" v-model="prefs.autoWard" @change="syncPrefs" /> ${loc('equip_auto_ward')}</label>
                     <div class="equip-affix-lock-list" v-if="forgeItem.affixRows && forgeItem.affixRows.length">
                         <div v-for="row in forgeItem.affixRows" :key="'lock-' + row.index" class="equip-affix-lock-row">
-                            <span :class="{'has-text-warning': row.locked}">{{ row.text }}</span>
+                            <span :class="{'has-text-warning': row.locked}">{{ row.text }} <small class="equip-affix-tag">[{{ row.tag }}]</small><small v-if="row.engraved" class="has-text-success"> · 已铭刻</small></span>
                             <button type="button" class="button is-small" @click="toggleLock(row.index)">{{ row.locked ? '${loc('equip_affix_unlock')}' : '${loc('equip_affix_lock')}' }}</button>
+                            <button v-if="!forgeItem.engravingLabel" type="button" class="button is-small is-info" @click="doEngrave(row.index)">铭刻此词缀</button>
                         </div>
                     </div>
                     <button type="button" class="button is-info is-small" @click="doStrengthen">${loc('equip_strengthen')}</button>
@@ -470,6 +476,32 @@ function bindPanel(){
                 }
                 else if (r === 'funds'){
                     messageQueue(loc('equip_msg_no_mat'), 'warning', false, ['progress']);
+                }
+                this.refresh();
+            },
+            doEngrave(index){
+                let r = engraveAffix(this.forgeUid, index);
+                if (r === 'ok'){
+                    messageQueue('铭刻完成：该词缀效果提升 12%', 'success', false, ['progress']);
+                }
+                else if (r === 'funds'){
+                    messageQueue('铭刻材料不足：需要遗物尘与重铸石', 'warning', false, ['progress']);
+                }
+                else if (r === 'used'){
+                    messageQueue('每件遗物只能铭刻一条词缀', 'warning', false, ['progress']);
+                }
+                this.refresh();
+            },
+            doAwaken(){
+                let r = awakenRelic(this.forgeUid);
+                if (r === 'ok'){
+                    messageQueue('遗物觉醒成功：全部词缀效果提升 6%', 'success', false, ['progress']);
+                }
+                else if (r === 'funds'){
+                    messageQueue('觉醒材料不足：需要遗物尘与强化石', 'warning', false, ['progress']);
+                }
+                else if (r === 'used'){
+                    messageQueue('这件遗物已经觉醒', 'warning', false, ['progress']);
                 }
                 this.refresh();
             },
