@@ -170,6 +170,10 @@ function bindPanel(){
                     <h4 class="equip-subhead">${loc('equip_set_title')}</h4>
                     <p v-for="(line, si) in setBonusLines" :key="'set-' + si" class="equip-set-line">{{ line }}</p>
                 </div>
+                <div v-if="affixResonanceLines.length" class="equip-resonance-panel">
+                    <h4 class="equip-subhead">同词缀共鸣</h4>
+                    <p v-for="(line, ri) in affixResonanceLines" :key="'resonance-' + ri" class="equip-resonance-line">{{ line }}</p>
+                </div>
                 <h4 class="equip-subhead">${loc('equip_slots_title')}</h4>
                 <div class="equip-slot-grid">
                     <div class="equip-slot-card" v-for="s in slots" :key="'slot-' + s.index"
@@ -230,9 +234,9 @@ function bindPanel(){
                     <p v-if="forgeItem.enhancePowerPct > 0" class="equip-muted equip-item-stat">{{ enhancePowerLine(forgeItem) }}</p>
                     <p v-if="forgeItem.spiritName" class="has-text-warning">✦ {{ forgeItem.spiritName }}</p>
                     <p v-if="forgeItem.spiritStats" class="has-text-info equip-spirit-stats">{{ forgeItem.spiritStats }}</p>
-                    <div v-if="slots.some(s => s.item)" class="equip-compare-panel">
+                    <div v-if="equippedCompareItems.length" class="equip-compare-panel">
                         <h5 class="equip-subhead">已装备遗物对比</h5>
-                        <div v-for="s in slots.filter(s => s.item)" :key="'compare-' + s.index" class="equip-compare-row">
+                        <div v-for="s in equippedCompareItems" :key="'compare-' + s.index" class="equip-compare-row">
                             <strong>{{ s.label }} · {{ s.item.name }} +{{ s.item.enhance }}</strong>
                             <span>{{ s.item.tierName }} · {{ s.item.setName }}</span>
                             <small v-if="s.item.affixSummary">{{ s.item.affixSummary }}</small>
@@ -368,6 +372,9 @@ function bindPanel(){
                     name: function(a,b){ return String(a.name).localeCompare(String(b.name)); }
                 };
                 return list.slice().sort(sorters[this.bagSort] || sorters.tier_desc);
+            },
+            equippedCompareItems(){
+                return this.slots.filter(function(s){ return !!s.item; });
             },
             forgeCostLine(){
                 if (!this.forgeUid){
