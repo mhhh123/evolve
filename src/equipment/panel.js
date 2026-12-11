@@ -518,7 +518,7 @@ function bindPanel(){
                     messageQueue('知识或货币不足', 'warning', false, ['progress']);
                 }
                 else if (r === 'locked'){
-                    messageQueue('需要高科技或奇观研究解锁', 'warning', false, ['progress']);
+                    messageQueue('需要解锁高科技', 'warning', false, ['progress']);
                 }
                 else if (r === 'max'){
                     messageQueue('文明遗产研究已达最高级', 'info', false, ['progress']);
