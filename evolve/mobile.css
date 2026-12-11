@@ -3623,3 +3623,24 @@ html.mobile-app .equip-resonance-line {
     line-height: 1.4;
     overflow-wrap: anywhere;
 }
+
+/* Relic tag / combo / engraving / awakening controls */
+html.mobile-app #equipmentPanel .equip-combo-line {
+    margin: 0.2rem 0;
+    color: #8ec8e8;
+    font-size: 0.76rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+html.mobile-app #equipmentPanel .equip-affix-tag {
+    color: #a9b7c4;
+    font-size: 0.68rem;
+}
+html.mobile-app #equipmentPanel .equip-affix-lock-row {
+    flex-wrap: wrap;
+    gap: 0.35rem;
+}
+html.mobile-app #equipmentPanel .equip-affix-lock-row button {
+    min-height: 2rem;
+    font-size: 0.7rem;
+}
