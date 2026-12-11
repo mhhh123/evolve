@@ -3644,3 +3644,33 @@ html.mobile-app #equipmentPanel .equip-affix-lock-row button {
     min-height: 2rem;
     font-size: 0.7rem;
 }
+
+/* Relic contracts and civilization legacy research */
+html.mobile-app #equipmentPanel .equip-order-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.3rem 0.55rem;
+    align-items: center;
+    margin: 0.45rem 0;
+    padding: 0.65rem;
+    border: 1px solid rgba(120, 170, 190, 0.22);
+    border-radius: 0.6rem;
+    background: rgba(90, 140, 160, 0.055);
+}
+html.mobile-app #equipmentPanel .equip-order-card small {
+    grid-column: 1 / -1;
+    color: #aebdb9;
+    font-size: 0.72rem;
+}
+html.mobile-app #equipmentPanel .equip-order-card button {
+    grid-column: 1 / -1;
+    min-height: 2rem;
+}
+html.mobile-app #equipmentPanel .equip-order-card span {
+    font-size: 0.75rem;
+    color: #aebdb9;
+    text-align: right;
+}
+html.mobile-app #equipmentPanel .equip-tab > p {
+    overflow-wrap: anywhere;
+}
