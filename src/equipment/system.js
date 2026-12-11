@@ -1693,6 +1693,7 @@ export function buildEquipmentViewModel(){
         return view;
     });
     let setState = computeWornSetBonus();
+    let affixResonance = computeAffixResonance();
     let mut = getActiveDailyMutation();
     let dungeons = listDungeons().map(function(d){
         let clears = familiarityClears(d.id);
@@ -1757,6 +1758,7 @@ export function buildEquipmentViewModel(){
         maxRuns: maxConcurrentExpeditions(),
         activeRuns: activeExpeditionCount(),
         setBonusLines: setState.lines,
+        affixResonanceLines: affixResonance.lines,
         prefs: Object.assign({}, e.prefs),
         wornSpiritLines: listWornItems().filter(function(it){
             return it.spiritId;
@@ -1858,6 +1860,45 @@ function formatSetBonusLine(tierBonus){
     return parts.join(loc('uni_comma') || '、');
 }
 
+/**
+ * 同词缀共鸣：穿戴区内同类词缀达到 2 条后生效。
+ * 每多 1 条同类词缀，共鸣提升该类词缀总值的 6%，最多提升 24%。
+ * 只统计已解锁栏位中的穿戴遗物，不影响背包、离线收益或副本跨 Band 机制。
+ */
+export function computeAffixResonance(){
+    ensureEquipmentState();
+    let totals = {};
+    let counts = {};
+    for (let i = 0; i < EQUIP_SLOT_COUNT; i++){
+        if (!slotUnlocked(i)){
+            continue;
+        }
+        let item = findEquippedItem(i);
+        if (!item || !item.affixes){
+            continue;
+        }
+        item.affixes.forEach(function(a){
+            if (!a || !a.key || typeof a.val !== 'number'){
+                return;
+            }
+            totals[a.key] = (totals[a.key] || 0) + a.val;
+            counts[a.key] = (counts[a.key] || 0) + 1;
+        });
+    }
+    let bonus = {};
+    let lines = [];
+    Object.keys(counts).forEach(function(key){
+        if (counts[key] < 2){
+            return;
+        }
+        let rate = Math.min(0.24, (counts[key] - 1) * 0.06);
+        bonus[key] = totals[key] * rate;
+        lines.push(loc('equip_affix_' + key, [(totals[key] * 100).toFixed(2)]) +
+            ' ×' + counts[key] + ' · 共鸣 +' + (bonus[key] * 100).toFixed(2) + '%');
+    });
+    return { counts: counts, bonus: bonus, lines: lines };
+}
+
 function sumEquippedAffix(key){
     ensureEquipmentState();
     let sum = 0;
@@ -1875,7 +1916,8 @@ function sumEquippedAffix(key){
             }
         });
     }
-    return sum;
+    let resonance = computeAffixResonance();
+    return sum + (resonance.bonus[key] || 0);
 }
 
 function setBonusValue(key){
