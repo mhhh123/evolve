@@ -1231,6 +1231,19 @@ export function dismantleItem(itemUid){
     return 'ok';
 }
 
+/** 批量分解仅处理背包遗物；不会触碰已穿戴遗物。 */
+export function dismantleItems(itemUids){
+    ensureEquipmentState();
+    let ids = Array.isArray(itemUids) ? itemUids : [];
+    let count = 0;
+    ids.forEach(function(uid){
+        if (findBagItem(uid) && dismantleItem(uid) === 'ok'){
+            count++;
+        }
+    });
+    return count;
+}
+
 export function toggleSynth(uid){
     ensureEquipmentState();
     let sel = global.equipment.synthSelection;
