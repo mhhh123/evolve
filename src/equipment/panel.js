@@ -8,6 +8,7 @@ import {
     strengthenItem,
     reforgeItem,
     dismantleItem,
+    dismantleItems,
     toggleSynth,
     synthesizeSelected,
     dispatchDungeon,
@@ -132,6 +133,9 @@ function bindPanel(){
     model.securityFlat = equipmentRegionSecurityFlat();
     model.dungeonMode = 'standard';
     model.forgeUid = null;
+    model.bagSearch = '';
+    model.bagSort = 'tier_desc';
+    model.dismantleSelection = [];
     model.pendingEquipUid = null;
     model.dispatchDungeonId = model.dungeons[0] ? model.dungeons[0].id : '';
     model.dispatchSoldiers = model.dungeons[0] ? model.dungeons[0].soldiers : 5;
@@ -185,8 +189,18 @@ function bindPanel(){
                     </div>
                 </div>
                 <h4 class="equip-subhead">${loc('equip_bag_title')}</h4>
+                <div class="equip-bag-tools">
+                    <input class="input is-small" type="search" v-model="bagSearch" placeholder="搜索名称、套装、词缀或遗灵" />
+                    <select class="select is-small" v-model="bagSort">
+                        <option value="tier_desc">等阶从高到低</option>
+                        <option value="tier_asc">等阶从低到高</option>
+                        <option value="enhance">强化等级</option>
+                        <option value="name">名称</option>
+                    </select>
+                    <button type="button" class="button is-danger is-small" :disabled="!dismantleSelection.length" @click="doBatchDismantle">分解所选 ({{ dismantleSelection.length }})</button>
+                </div>
                 <div class="equip-bag-list">
-                    <div class="equip-bag-row" v-for="it in bag" :key="it.uid" :class="{'is-selected': pendingEquipUid === it.uid}">
+                    <div class="equip-bag-row" v-for="it in filteredBag" :key="it.uid" :class="{'is-selected': pendingEquipUid === it.uid}">
                         <span class="equip-bag-text">
                             {{ it.name }} +{{ it.enhance }}
                             <small v-if="it.tierName"><br>{{ it.tierName }} · {{ it.setName }}</small>
@@ -195,6 +209,7 @@ function bindPanel(){
                             <small v-if="it.spiritName"><br>✦ {{ it.spiritName }}</small>
                             <small v-if="it.spiritStats" class="has-text-info"><br>{{ it.spiritStats }}</small>
                         </span>
+                        <label class="equip-bag-select"><input type="checkbox" :value="it.uid" v-model="dismantleSelection" /> 分解</label>
                         <button type="button" class="button is-success is-small" @click="pickEquip(it.uid)">${loc('equip_equip')}</button>
                         <button type="button" class="button is-small" :class="{'is-info': resetCarryUid === it.uid}" @click="markResetCarry(it.uid)">${loc('equip_set_reset_carry')}</button>
                     </div>
@@ -330,6 +345,21 @@ function bindPanel(){
                 });
                 return list;
             },
+            filteredBag(){
+                let query = (this.bagSearch || '').trim().toLowerCase();
+                let list = this.bag.filter(function(it){
+                    if (!query){ return true; }
+                    return [it.name, it.tierName, it.setName, it.affixSummary, it.spiritName]
+                        .filter(Boolean).join(' ').toLowerCase().indexOf(query) !== -1;
+                });
+                let sorters = {
+                    tier_desc: function(a,b){ return (b.tier-a.tier) || (b.enhance-a.enhance) || (a.uid-b.uid); },
+                    tier_asc: function(a,b){ return (a.tier-b.tier) || (a.enhance-b.enhance) || (a.uid-b.uid); },
+                    enhance: function(a,b){ return (b.enhance-a.enhance) || (b.tier-a.tier) || (a.uid-b.uid); },
+                    name: function(a,b){ return String(a.name).localeCompare(String(b.name)); }
+                };
+                return list.slice().sort(sorters[this.bagSort] || sorters.tier_desc);
+            },
             forgeCostLine(){
                 if (!this.forgeUid){
                     return '';
@@ -448,6 +478,15 @@ function bindPanel(){
                 else if (r === 'funds'){
                     messageQueue(loc('equip_msg_no_mat'), 'warning', false, ['progress']);
                 }
+                this.refresh();
+            },
+            doBatchDismantle(){
+                let ids = this.dismantleSelection.slice();
+                if (!ids.length){ return; }
+                let count = dismantleItems(ids);
+                this.dismantleSelection = [];
+                if (this.forgeUid && ids.indexOf(this.forgeUid) !== -1){ this.forgeUid = null; }
+                messageQueue('已分解 ' + count + ' 件遗物', 'info', false, ['progress']);
                 this.refresh();
             },
             doDismantle(){
