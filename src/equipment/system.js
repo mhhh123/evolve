@@ -185,6 +185,12 @@ function normalizeItem(item){
     if (item && !item.affixLock){
         item.affixLock = [];
     }
+    if (item && !Array.isArray(item.engraving)){
+        item.engraving = [];
+    }
+    if (item && typeof item.awakened !== 'boolean'){
+        item.awakened = false;
+    }
     if (item && item.spiritId){
         noteSpiritDiscovery(item.spiritId);
     }
@@ -253,6 +259,22 @@ function affixRollValue(key, tier){
         default:
             return +(0.01 * scale).toFixed(4);
     }
+}
+
+const AFFIX_TAGS = {
+    prod: '工业', know: '学识', loot: '探索', survive: '守护',
+    meld: '锻造', rite: '合成', legion: '军团', haste: '远征'
+};
+
+const AFFIX_COMBOS = [
+    { a: 'prod', b: 'know', target: 'prod', rate: 0.03, label: '工业 × 学识：生产词缀额外 +3%' },
+    { a: 'loot', b: 'survive', target: 'loot', rate: 0.04, label: '探索 × 守护：寻获词缀额外 +4%' },
+    { a: 'meld', b: 'rite', target: 'rite', rate: 0.05, label: '锻造 × 合成：合成词缀额外 +5%' },
+    { a: 'haste', b: 'legion', target: 'haste', rate: 0.05, label: '远征 × 军团：远征词缀额外 +5%' }
+];
+
+export function affixTagLabel(key){
+    return AFFIX_TAGS[key] || '通用';
 }
 
 export function formatAffixLine(affix){
@@ -1759,6 +1781,7 @@ export function buildEquipmentViewModel(){
         activeRuns: activeExpeditionCount(),
         setBonusLines: setState.lines,
         affixResonanceLines: affixResonance.lines,
+        affixComboLines: computeAffixComboBonus().lines,
         prefs: Object.assign({}, e.prefs),
         wornSpiritLines: listWornItems().filter(function(it){
             return it.spiritId;
@@ -1780,7 +1803,9 @@ export function packItemView(item){
         return {
             index: idx,
             text: formatAffixLine(a),
-            locked: (item.affixLock || []).includes(idx)
+            tag: affixTagLabel(a.key),
+            locked: (item.affixLock || []).includes(idx),
+            engraved: (item.engraving || []).includes(idx)
         };
     });
     return {
@@ -1799,7 +1824,9 @@ export function packItemView(item){
         spiritId: item.spiritId || null,
         spiritName: item.spiritId ? spiritLabel(item.spiritId) : '',
         spiritDesc: item.spiritId ? spiritDescribe(item.spiritId) : '',
-        spiritStats: item.spiritId ? spiritEffectStats(item.spiritId, item.tier) : ''
+        spiritStats: item.spiritId ? spiritEffectStats(item.spiritId, item.tier) : '',
+        awakened: !!item.awakened,
+        engravingLabel: item.engraving && item.engraving.length ? '已铭刻' : ''
     };
 }
 
@@ -1899,6 +1926,26 @@ export function computeAffixResonance(){
     return { counts: counts, bonus: bonus, lines: lines };
 }
 
+function computeAffixComboBonus(){
+    let keys = {};
+    let totals = {};
+    listWornItems().forEach(function(item){
+        (item.affixes || []).forEach(function(a){
+            keys[a.key] = (keys[a.key] || 0) + 1;
+            totals[a.key] = (totals[a.key] || 0) + a.val;
+        });
+    });
+    let bonus = {};
+    let lines = [];
+    AFFIX_COMBOS.forEach(function(combo){
+        if (keys[combo.a] && keys[combo.b]){
+            bonus[combo.target] = (bonus[combo.target] || 0) + (totals[combo.target] || 0) * combo.rate;
+            lines.push(combo.label);
+        }
+    });
+    return { bonus: bonus, lines: lines };
+}
+
 function sumEquippedAffix(key){
     ensureEquipmentState();
     let sum = 0;
@@ -1917,7 +1964,8 @@ function sumEquippedAffix(key){
         });
     }
     let resonance = computeAffixResonance();
-    return sum + (resonance.bonus[key] || 0);
+    let combos = computeAffixComboBonus();
+    return sum + (resonance.bonus[key] || 0) + (combos.bonus[key] || 0);
 }
 
 function setBonusValue(key){
@@ -1938,6 +1986,53 @@ export function itemAffixSummary(item){
         return '';
     }
     return itemAffixLines(item).join(' · ');
+}
+
+export function engraveAffix(itemUid, affixIndex){
+    ensureEquipmentState();
+    let item = getItemByUid(itemUid);
+    if (!item || !item.affixes || !item.affixes[affixIndex]){
+        return 'missing';
+    }
+    if (item.engraving && item.engraving.length){
+        return 'used';
+    }
+    let cost = 35 * item.tier;
+    let stone = Math.max(1, Math.ceil(item.tier / 2));
+    let m = global.equipment.materials;
+    if (m.dust < cost || m.reforgeStone < stone){
+        return 'funds';
+    }
+    m.dust -= cost;
+    m.reforgeStone -= stone;
+    let affix = item.affixes[affixIndex];
+    affix.val = +(affix.val * 1.12).toFixed(4);
+    item.engraving = [affixIndex];
+    return 'ok';
+}
+
+export function awakenRelic(itemUid){
+    ensureEquipmentState();
+    let item = getItemByUid(itemUid);
+    if (!item){
+        return 'missing';
+    }
+    if (item.awakened){
+        return 'used';
+    }
+    let dust = 65 * item.tier;
+    let stones = Math.max(2, item.tier);
+    let m = global.equipment.materials;
+    if (m.dust < dust || m.strengthenStone < stones){
+        return 'funds';
+    }
+    m.dust -= dust;
+    m.strengthenStone -= stones;
+    (item.affixes || []).forEach(function(a){
+        a.val = +(a.val * 1.06).toFixed(4);
+    });
+    item.awakened = true;
+    return 'ok';
 }
 
 export function equipmentPowerBonus(){
