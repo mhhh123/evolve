@@ -230,6 +230,15 @@ function bindPanel(){
                     <p v-if="forgeItem.enhancePowerPct > 0" class="equip-muted equip-item-stat">{{ enhancePowerLine(forgeItem) }}</p>
                     <p v-if="forgeItem.spiritName" class="has-text-warning">✦ {{ forgeItem.spiritName }}</p>
                     <p v-if="forgeItem.spiritStats" class="has-text-info equip-spirit-stats">{{ forgeItem.spiritStats }}</p>
+                    <div v-if="slots.some(s => s.item)" class="equip-compare-panel">
+                        <h5 class="equip-subhead">已装备遗物对比</h5>
+                        <div v-for="s in slots.filter(s => s.item)" :key="'compare-' + s.index" class="equip-compare-row">
+                            <strong>{{ s.label }} · {{ s.item.name }} +{{ s.item.enhance }}</strong>
+                            <span>{{ s.item.tierName }} · {{ s.item.setName }}</span>
+                            <small v-if="s.item.affixSummary">{{ s.item.affixSummary }}</small>
+                            <small v-if="s.item.spiritName">✦ {{ s.item.spiritName }}</small>
+                        </div>
+                    </div>
                     <p class="equip-cost">{{ forgeCostLine }}</p>
                     <p class="equip-muted">${loc('equip_strengthen_fail_chance')} {{ forgeItem.failPct }}%</p>
                     <label class="equip-deep-toggle"><input type="checkbox" v-model="prefs.autoWard" @change="syncPrefs" /> ${loc('equip_auto_ward')}</label>
