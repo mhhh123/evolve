@@ -290,15 +290,16 @@ function bindPanel(){
                 <p class="equip-muted equip-mode-hint">{{ modeHint }}</p>
                 <div class="equip-dungeon-list">
                     <div class="equip-dungeon-card" v-for="d in dungeons" :key="d.id">
-                        <div class="has-text-warning">{{ d.name }}</div>
+                        <div class="has-text-warning">{{ d.name }} <span :class="d.unlocked ? 'has-text-success' : 'has-text-danger'">{{ d.unlocked ? '· 已解锁' : '· 未解锁' }}</span></div>
+                        <div v-if="!d.unlocked" class="equip-muted equip-dungeon-unlock-hint">解锁条件：{{ d.unlockHint }}</div>
                         <div class="equip-dungeon-tags" v-if="d.tagLabels && d.tagLabels.length">
                             <span v-for="(t, ti) in d.tagLabels" :key="d.id + '-tag-' + ti" class="equip-tag-chip">{{ t }}</span>
                         </div>
                         <div class="equip-muted">${loc('equip_fam_label')} {{ d.familiarityClears }} · Lv{{ d.familiarityLevel }}</div>
                         <div class="equip-muted">{{ expeditionSoldiers(d.soldiers) }} ${loc('equip_soldiers_unit')} · {{ expeditionDuration(d.durationSec) }}s</div>
                         <div class="equip-dungeon-actions">
-                            <button type="button" class="button is-success is-small" :disabled="activeRuns >= maxRuns" @click="startRun(d.id, d.soldiers)">${loc('equip_dispatch')}</button>
-                            <button type="button" class="button is-small" :class="{'is-warning': d.autoRepeat}" @click="toggleRepeat(d.id, d.soldiers)">{{ d.autoRepeat ? '${loc('equip_auto_repeat_off')}' : '${loc('equip_auto_repeat_on')}' }}</button>
+                            <button type="button" class="button is-success is-small" :disabled="!d.unlocked || activeRuns >= maxRuns" @click="startRun(d.id, d.soldiers)">${loc('equip_dispatch')}</button>
+                            <button type="button" class="button is-small" :class="{'is-warning': d.autoRepeat}" :disabled="!d.unlocked" @click="toggleRepeat(d.id, d.soldiers)">{{ d.autoRepeat ? '${loc('equip_auto_repeat_off')}' : '${loc('equip_auto_repeat_on')}' }}</button>
                         </div>
                     </div>
                 </div>
