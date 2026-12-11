@@ -368,7 +368,7 @@ export const DUNGEONS = [
         id: 'steel_vault', tier: 3, soldiers: 25, durationSec: 150,
         tags: ['mat_heavy', 'landmark'],
         templateBias: ['codex', 'prism', 'obelisk'],
-        unlock(){ return techLevel('titanium') >= 1 || techLevel('steel') >= 3; }
+        unlock(){ return techLevel('titanium') >= 1 || techLevel('smelting') >= 3; }
     },
     {
         id: 'orbital_wreck', tier: 4, soldiers: 40, durationSec: 240,
@@ -386,7 +386,7 @@ export const DUNGEONS = [
         id: 'void_rift', tier: 6, soldiers: 80, durationSec: 480,
         tags: ['relic_heavy', 'anomaly'],
         templateBias: ['void_lens', 'asters', 'rift'],
-        unlock(){ return techLevel('science') >= 12 || techLevel('ai_core') >= 1; }
+        unlock(){ return techLevel('science') >= 12 || techLevel('high_tech') >= 15; }
     },
     {
         id: 'crystal_hollow', tier: 2, soldiers: 15, durationSec: 75,
@@ -404,7 +404,7 @@ export const DUNGEONS = [
         id: 'eden_shore', tier: 5, soldiers: 55, durationSec: 300,
         tags: ['landmark', 'anomaly'],
         templateBias: ['crown', 'shell', 'treads'],
-        unlock(){ return techLevel('eden') >= 1 || techLevel('marvel') >= 2; }
+        unlock(){ return techLevel('eden') >= 1; }
     },
     {
         id: 'quantum_tomb', tier: 6, soldiers: 95, durationSec: 540,
@@ -1806,13 +1806,13 @@ export function buildEquipmentViewModel(){
             unlockHint: ({
                 scout_ruins: '原始科技等级达到 2',
                 iron_catacomb: '采矿科技等级达到 2',
-                steel_vault: '钛科技达到 1，或炼钢科技达到 3',
+                steel_vault: '钛科技达到 1，或冶炼科技达到 3',
                 orbital_wreck: '太空科技等级达到 2',
                 hell_cache: '传送门科技达到 1',
-                void_rift: '科学科技达到 12，或 AI 核心达到 1',
+                void_rift: '科学科技达到 12，或高科技达到 15',
                 crystal_hollow: '矿井传送带达到 1，或货币科技达到 3',
                 gene_sanctum: '基因科技达到 1',
-                eden_shore: '伊甸科技达到 1，或奇观科技达到 2',
+                eden_shore: '伊甸科技达到 1（特殊路线）',
                 quantum_tomb: '高科技达到 12，且超级对撞机达到 1'
             })[d.id] || '',
             familiarityClears: clears,
