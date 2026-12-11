@@ -2140,7 +2140,7 @@ export function isMobileApp(){
 }
 
 export function getQuickCtrlSteps(){
-    return isMobileApp() ? [1, 2, 5] : QUICK_CTRL_STEPS;
+    return QUICK_CTRL_STEPS;
 }
 
 export function snapQuickCtrlStep(value){
