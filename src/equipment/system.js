@@ -490,12 +490,16 @@ export function ensureEquipmentState(){
     if (!e.synthSelection){ e.synthSelection = []; }
     if (!e.dungeonFamiliarity){ e.dungeonFamiliarity = {}; }
     if (!e.discoveredSpirits){ e.discoveredSpirits = {}; }
+    if (!Array.isArray(e.relicOrders)){ e.relicOrders = []; }
+    if (typeof e.relicOrderSerial !== 'number'){ e.relicOrderSerial = 0; }
+    if (typeof e.relicResearch !== 'number'){ e.relicResearch = 0; }
     if (typeof e._spiritDayTick !== 'number'){ e._spiritDayTick = -1; }
     if (!Array.isArray(e.bag)){ e.bag = []; }
     if (!Array.isArray(e.runs)){ e.runs = []; }
     if (!Array.isArray(e.synthSelection)){ e.synthSelection = []; }
     sanitizeActiveRuns(e);
     migrateRelicSlots();
+    initializeRelicOrders(e);
     if (e._pendingCarryMsg){
         let carryMsg = e._pendingCarryMsg;
         delete e._pendingCarryMsg;
@@ -1573,6 +1577,18 @@ function completeRun(run){
         modRes('Money', money);
     }
     bumpFamiliarity(dungeon.id);
+    ensureEquipmentState();
+    global.equipment.relicOrders.forEach(function(order){
+        if (order.dungeonId === dungeon.id && order.progress < order.target){
+            order.progress++;
+        }
+    });
+    // Expedition-only discovery event: rewards are granted only when an active run completes.
+    if (rand() < 0.12){
+        let archiveDust = 8 * dungeon.tier;
+        global.equipment.materials.dust += archiveDust;
+        safeQueue('遗迹自动事件：发现封存档案，获得 ' + archiveDust + ' 遗物尘。', 'success', ['progress', 'minor_events']);
+    }
     let modeLabel = loc(`equip_mode_${mode}_short`);
     let msg = loc('equip_expedition_done', [
         loc(`equip_dungeon_${dungeon.id}`),
@@ -1695,6 +1711,66 @@ export function previewExpeditionTiming(dungeon, mode){
     };
 }
 
+function initializeRelicOrders(e){
+    if (e.relicOrders.length){ return; }
+    let unlocked = DUNGEONS.filter(function(d){ return d.unlock(); });
+    if (!unlocked.length){ return; }
+    for (let i = 0; i < Math.min(3, unlocked.length); i++){
+        let d = unlocked[(e.relicOrderSerial + i) % unlocked.length];
+        e.relicOrders.push({
+            id: 'relic-order-' + (++e.relicOrderSerial),
+            dungeonId: d.id,
+            target: 1 + (i % 2),
+            progress: 0,
+            claimed: false,
+            rewardDust: 18 * d.tier * (1 + (i % 2)),
+            rewardStone: Math.max(1, Math.ceil(d.tier / 2))
+        });
+    }
+}
+
+export function claimRelicOrder(orderId){
+    ensureEquipmentState();
+    let e = global.equipment;
+    let order = e.relicOrders.find(function(o){ return o.id === orderId; });
+    if (!order || order.progress < order.target || order.claimed){ return 'blocked'; }
+    order.claimed = true;
+    e.materials.dust += order.rewardDust;
+    e.materials.strengthenStone += order.rewardStone;
+    e.relicOrders = e.relicOrders.filter(function(o){ return o.id !== orderId; });
+    let unlocked = DUNGEONS.filter(function(d){ return d.unlock(); });
+    if (unlocked.length){
+        let d = unlocked[e.relicOrderSerial % unlocked.length];
+        e.relicOrders.push({
+            id: 'relic-order-' + (++e.relicOrderSerial),
+            dungeonId: d.id,
+            target: 1 + (e.relicOrderSerial % 2),
+            progress: 0,
+            claimed: false,
+            rewardDust: 18 * d.tier * (1 + (e.relicOrderSerial % 2)),
+            rewardStone: Math.max(1, Math.ceil(d.tier / 2))
+        });
+    }
+    return 'ok';
+}
+
+export function researchRelicLore(){
+    ensureEquipmentState();
+    let e = global.equipment;
+    if (e.relicResearch >= 5){ return 'max'; }
+    if (techLevel('high_tech') < 1 && techLevel('marvel') < 1){ return 'locked'; }
+    let level = e.relicResearch + 1;
+    let knowledge = 500 * level;
+    let money = 250 * level;
+    let k = global.resource && global.resource.Knowledge;
+    let m = global.resource && global.resource.Money;
+    if (!k || !m || k.amount < knowledge || m.amount < money){ return 'funds'; }
+    modRes('Knowledge', -knowledge);
+    modRes('Money', -money);
+    e.relicResearch = level;
+    return 'ok';
+}
+
 export function buildEquipmentViewModel(){
     ensureEquipmentState();
     let e = global.equipment;
@@ -1782,6 +1858,22 @@ export function buildEquipmentViewModel(){
         setBonusLines: setState.lines,
         affixResonanceLines: affixResonance.lines,
         affixComboLines: computeAffixComboBonus().lines,
+        relicOrders: e.relicOrders.map(function(o){
+            let d = DUNGEONS.find(function(x){ return x.id === o.dungeonId; });
+            return {
+                id: o.id,
+                dungeonId: o.dungeonId,
+                dungeonName: d ? loc('equip_dungeon_' + d.id) : o.dungeonId,
+                target: o.target,
+                progress: o.progress,
+                complete: o.progress >= o.target,
+                rewardDust: o.rewardDust,
+                rewardStone: o.rewardStone
+            };
+        }),
+        relicResearch: e.relicResearch,
+        relicResearchCost: { knowledge: 500 * (e.relicResearch + 1), money: 250 * (e.relicResearch + 1) },
+        relicResearchUnlocked: techLevel('high_tech') >= 1 || techLevel('marvel') >= 1,
         prefs: Object.assign({}, e.prefs),
         wornSpiritLines: listWornItems().filter(function(it){
             return it.spiritId;
@@ -1965,7 +2057,8 @@ function sumEquippedAffix(key){
     }
     let resonance = computeAffixResonance();
     let combos = computeAffixComboBonus();
-    return sum + (resonance.bonus[key] || 0) + (combos.bonus[key] || 0);
+    let loreMult = 1 + (global.equipment.relicResearch || 0) * 0.02;
+    return (sum + (resonance.bonus[key] || 0) + (combos.bonus[key] || 0)) * loreMult;
 }
 
 function setBonusValue(key){
