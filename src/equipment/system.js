@@ -1758,7 +1758,7 @@ export function researchRelicLore(){
     ensureEquipmentState();
     let e = global.equipment;
     if (e.relicResearch >= 5){ return 'max'; }
-    if (techLevel('high_tech') < 1 && techLevel('marvel') < 1){ return 'locked'; }
+    if (techLevel('high_tech') < 1){ return 'locked'; }
     let level = e.relicResearch + 1;
     let knowledge = 500 * level;
     let money = 250 * level;
@@ -1873,7 +1873,7 @@ export function buildEquipmentViewModel(){
         }),
         relicResearch: e.relicResearch,
         relicResearchCost: { knowledge: 500 * (e.relicResearch + 1), money: 250 * (e.relicResearch + 1) },
-        relicResearchUnlocked: techLevel('high_tech') >= 1 || techLevel('marvel') >= 1,
+        relicResearchUnlocked: techLevel('high_tech') >= 1,
         prefs: Object.assign({}, e.prefs),
         wornSpiritLines: listWornItems().filter(function(it){
             return it.spiritId;
