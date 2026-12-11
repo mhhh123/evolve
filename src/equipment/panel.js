@@ -215,6 +215,9 @@ function bindPanel(){
                             {{ it.name }} +{{ it.enhance }}
                             <small v-if="it.tierName"><br>{{ it.tierName }} · {{ it.setName }}</small>
                             <small v-if="it.affixSummary" class="has-text-success"><br>{{ it.affixSummary }}</small>
+                            <small v-if="it.affixTagSummary" class="equip-affix-tag"><br>标签：{{ it.affixTagSummary }}</small>
+                            <small v-if="it.awakened" class="has-text-warning"><br>✦ 已觉醒</small>
+                            <small v-if="it.engravingLabel" class="has-text-info"><br>{{ it.engravingLabel }}</small>
                             <small v-if="it.enhancePowerPct > 0"><br>{{ enhancePowerLine(it) }}</small>
                             <small v-if="it.spiritName"><br>✦ {{ it.spiritName }}</small>
                             <small v-if="it.spiritStats" class="has-text-info"><br>{{ it.spiritStats }}</small>
@@ -311,6 +314,7 @@ function bindPanel(){
             <div v-show="tab === 'legacy'" class="equip-tab">
                 <h4 class="equip-subhead">遗物订单</h4>
                 <p class="equip-muted">完成指定遗迹出征即可推进订单；奖励需要手动领取。</p>
+                <p v-if="!relicOrders.length" class="equip-muted">暂无可接取订单；解锁遗迹后会自动生成。</p>
                 <div v-for="o in relicOrders" :key="o.id" class="equip-order-card">
                     <strong>{{ o.dungeonName }}</strong>
                     <span>进度 {{ o.progress }}/{{ o.target }}</span>
@@ -318,7 +322,7 @@ function bindPanel(){
                     <button type="button" class="button is-small is-success" :disabled="!o.complete" @click="claimOrder(o.id)">领取奖励</button>
                 </div>
                 <h4 class="equip-subhead">文明遗产研究</h4>
-                <p class="equip-muted">通过知识与货币解读遗物铭文，永久提升穿戴词缀效果。每级 +2%，最高 5 级。</p>
+                <p class="equip-muted">通过知识与货币解读遗物铭文，提升穿戴词缀效果。每级 +2%，最高 5 级。</p>
                 <p v-if="!relicResearchUnlocked" class="equip-muted">需要高科技 1 级或奇观 1 级解锁。</p>
                 <p>研究等级：{{ relicResearch }}/5 · 下一阶成本：{{ relicResearchCost.knowledge }} 知识、{{ relicResearchCost.money }} 货币</p>
                 <button type="button" class="button is-info is-small" :disabled="!relicResearchUnlocked || relicResearch >= 5" @click="doRelicResearch">研究遗产</button>
