@@ -3524,3 +3524,35 @@ html.mobile-app #civics .job > .controls:empty {
 html.mobile-app #civics .job > .controls[style*="display: none"] {
   display: none !important;
 }
+
+
+/* Job staffing levels: preserve the vacancy/full-capacity colors on mobile. */
+html.mobile-app #civics .job .job_label .count.has-text-danger {
+  color: #ff9292 !important;
+  background: rgba(241, 70, 70, 0.12) !important;
+  border-color: rgba(241, 70, 70, 0.30) !important;
+}
+
+html.mobile-app #civics .job .job_label .count.has-text-caution {
+  color: #e6c66b !important;
+  background: rgba(230, 198, 107, 0.10) !important;
+  border-color: rgba(230, 198, 107, 0.25) !important;
+}
+
+html.mobile-app #civics .job .job_label .count.has-text-warning {
+  color: #f0b36b !important;
+  background: rgba(240, 179, 107, 0.10) !important;
+  border-color: rgba(240, 179, 107, 0.26) !important;
+}
+
+html.mobile-app #civics .job .job_label .count.has-text-info {
+  color: #83c9e8 !important;
+  background: rgba(83, 176, 220, 0.10) !important;
+  border-color: rgba(83, 176, 220, 0.25) !important;
+}
+
+html.mobile-app #civics .job .job_label .count.has-text-success {
+  color: #8fe0b5 !important;
+  background: rgba(72, 199, 142, 0.11) !important;
+  border-color: rgba(72, 199, 142, 0.28) !important;
+}
