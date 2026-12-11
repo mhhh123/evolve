@@ -3607,3 +3607,19 @@ html.mobile-app #equipmentPanel .equip-compare-row span {
   color: #aebdb9;
   font-size: 0.7rem;
 }
+
+/* Equipped relic affix resonance */
+html.mobile-app .equip-resonance-panel {
+    margin: 0 0 0.75rem;
+    padding: 0.65rem 0.75rem;
+    border: 1px solid rgba(72, 199, 142, 0.28);
+    border-radius: 8px;
+    background: rgba(72, 199, 142, 0.06);
+}
+html.mobile-app .equip-resonance-line {
+    margin: 0.2rem 0;
+    color: #48c78e;
+    font-size: 0.78rem;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
