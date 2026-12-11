@@ -3476,3 +3476,39 @@ html.mobile-app #statsPanel > div {
 html.mobile-app #achievePanel .flair {
   margin: 0.15rem 0 0;
 }
+
+
+/* Resource flow: make consumption visually distinct from production. */
+html.mobile-app #resources > .resource > .diff.is-producing {
+  color: #8fe0b5;
+  background: rgba(72, 199, 142, 0.10);
+  border: 1px solid rgba(72, 199, 142, 0.20);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.32rem;
+  font-weight: 700;
+}
+
+html.mobile-app #resources > .resource > .diff.is-producing::before {
+  content: "↑ ";
+}
+
+html.mobile-app #resources > .resource > .diff.is-consuming {
+  color: #ff9292;
+  background: rgba(241, 70, 70, 0.11);
+  border: 1px solid rgba(241, 70, 70, 0.24);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.32rem;
+  font-weight: 700;
+}
+
+html.mobile-app #resources > .resource > .diff.is-consuming::before {
+  content: "↓ ";
+}
+
+html.mobile-app #resources > .resource > .diff.is-stable {
+  color: #9aa8a5;
+  background: rgba(154, 168, 165, 0.07);
+  border: 1px solid rgba(154, 168, 165, 0.12);
+  border-radius: 0.35rem;
+  padding: 0.12rem 0.32rem;
+}
