@@ -35,7 +35,9 @@ import {
     getResetCarryUid,
     imbueSpirit,
     engraveAffix,
-    awakenRelic
+    awakenRelic,
+    claimRelicOrder,
+    researchRelicLore
 } from './system.js';
 
 function equipHubLog(msg, color){
@@ -153,6 +155,7 @@ function bindPanel(){
                 <button type="button" class="button is-small" :class="{'is-info': tab === 'forge'}" @click="tab = 'forge'">${loc('equip_tab_forge')}</button>
                 <button type="button" class="button is-small" :class="{'is-info': tab === 'dungeon'}" @click="tab = 'dungeon'">${loc('equip_tab_dungeon')}</button>
                 <button type="button" class="button is-small" :class="{'is-info': tab === 'spirits'}" @click="tab = 'spirits'">${loc('equip_tab_spirits')}</button>
+                <button type="button" class="button is-small" :class="{'is-info': tab === 'legacy'}" @click="tab = 'legacy'">文明遗产</button>
             </div>
             <p class="equip-power-note">${loc('equip_bonus_summary')} <span class="has-text-success">{{ powerPct }}%</span> · ${loc('equip_affix_know_short')} {{ knowPct }}% · ${loc('equip_affix_loot_short')} {{ lootPct }}% · ${loc('equip_affix_survive_short')} {{ survivePct }}%</p>
             <p class="equip-muted equip-combat-note">{{ combatNote }}</p>
@@ -303,6 +306,22 @@ function bindPanel(){
                     </div>
                 </div>
                 <p v-else class="equip-muted">${loc('equip_spirit_codex_empty')}</p>
+            </div>
+
+            <div v-show="tab === 'legacy'" class="equip-tab">
+                <h4 class="equip-subhead">遗物订单</h4>
+                <p class="equip-muted">完成指定遗迹出征即可推进订单；奖励需要手动领取。</p>
+                <div v-for="o in relicOrders" :key="o.id" class="equip-order-card">
+                    <strong>{{ o.dungeonName }}</strong>
+                    <span>进度 {{ o.progress }}/{{ o.target }}</span>
+                    <small>奖励：{{ o.rewardDust }} 遗物尘 · {{ o.rewardStone }} 强化石</small>
+                    <button type="button" class="button is-small is-success" :disabled="!o.complete" @click="claimOrder(o.id)">领取奖励</button>
+                </div>
+                <h4 class="equip-subhead">文明遗产研究</h4>
+                <p class="equip-muted">通过知识与货币解读遗物铭文，永久提升穿戴词缀效果。每级 +2%，最高 5 级。</p>
+                <p v-if="!relicResearchUnlocked" class="equip-muted">需要高科技 1 级或奇观 1 级解锁。</p>
+                <p>研究等级：{{ relicResearch }}/5 · 下一阶成本：{{ relicResearchCost.knowledge }} 知识、{{ relicResearchCost.money }} 货币</p>
+                <button type="button" class="button is-info is-small" :disabled="!relicResearchUnlocked || relicResearch >= 5" @click="doRelicResearch">研究遗产</button>
             </div>
 
             <div v-show="tab === 'dungeon'" class="equip-tab">
@@ -476,6 +495,29 @@ function bindPanel(){
                 }
                 else if (r === 'funds'){
                     messageQueue(loc('equip_msg_no_mat'), 'warning', false, ['progress']);
+                }
+                this.refresh();
+            },
+            claimOrder(id){
+                let r = claimRelicOrder(id);
+                if (r === 'ok'){
+                    messageQueue('遗物订单奖励已领取', 'success', false, ['progress']);
+                }
+                this.refresh();
+            },
+            doRelicResearch(){
+                let r = researchRelicLore();
+                if (r === 'ok'){
+                    messageQueue('文明遗产研究完成', 'success', false, ['progress']);
+                }
+                else if (r === 'funds'){
+                    messageQueue('知识或货币不足', 'warning', false, ['progress']);
+                }
+                else if (r === 'locked'){
+                    messageQueue('需要高科技或奇观研究解锁', 'warning', false, ['progress']);
+                }
+                else if (r === 'max'){
+                    messageQueue('文明遗产研究已达最高级', 'info', false, ['progress']);
                 }
                 this.refresh();
             },
