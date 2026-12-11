@@ -1293,7 +1293,8 @@ export function synthesizeSelected(){
 }
 
 export function listDungeons(){
-    return DUNGEONS.filter(function(d){ return d.unlock(); });
+    // Keep locked expeditions visible so players can see the progression path.
+    return DUNGEONS;
 }
 
 export function maxConcurrentExpeditions(){
@@ -1689,6 +1690,19 @@ export function buildEquipmentViewModel(){
             soldiers: d.soldiers,
             durationSec: d.durationSec,
             tagLabels: dungeonTagLabels(d),
+            unlocked: !!d.unlock(),
+            unlockHint: ({
+                scout_ruins: '原始科技等级达到 2',
+                iron_catacomb: '采矿科技等级达到 2',
+                steel_vault: '钛科技达到 1，或炼钢科技达到 3',
+                orbital_wreck: '太空科技等级达到 2',
+                hell_cache: '传送门科技达到 1',
+                void_rift: '科学科技达到 12，或 AI 核心达到 1',
+                crystal_hollow: '矿井传送带达到 1，或货币科技达到 3',
+                gene_sanctum: '基因科技达到 1',
+                eden_shore: '伊甸科技达到 1，或奇观科技达到 2',
+                quantum_tomb: '高科技达到 12，且超级对撞机达到 1'
+            })[d.id] || '',
             familiarityClears: clears,
             familiarityLevel: familiarityLevelForDungeon(d.id),
             active: e.runs.some(function(r){ return r.dungeonId === d.id && !r.done; }),
