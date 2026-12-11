@@ -1910,6 +1910,7 @@ export function packItemView(item){
         setName: setLabel(item.setId),
         affixes: itemAffixLines(item),
         affixSummary: itemAffixSummary(item),
+        affixTagSummary: Array.from(new Set((item.affixes || []).map(function(a){ return affixTagLabel(a.key); }))).join(' · '),
         affixRows: affixRows,
         failPct: +(strengthenFailChance(item) * 100).toFixed(1),
         enhancePowerPct: itemEnhancePowerPct(item),
