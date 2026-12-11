@@ -3674,3 +3674,55 @@ html.mobile-app #equipmentPanel .equip-order-card span {
 html.mobile-app #equipmentPanel .equip-tab > p {
     overflow-wrap: anywhere;
 }
+
+/* ===== Mobile modal overflow fix ===== */
+/* The desktop stylesheet assigns large min-widths to shared modal containers.
+   Reset them on mobile so every modal can fit the viewport. */
+html.mobile-app .modal,
+html.mobile-app .modal .animation-content,
+html.mobile-app .modal .modal-content,
+html.mobile-app .modal .modalBody,
+html.mobile-app .modal .actionSpace {
+  min-width: 0 !important;
+  box-sizing: border-box;
+}
+
+html.mobile-app .modal .animation-content,
+html.mobile-app .modal .modal-content {
+  width: 94vw !important;
+  max-width: 94vw !important;
+}
+
+html.mobile-app .modal .modalBody,
+html.mobile-app .modal .actionSpace {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+html.mobile-app .modal .modalBody {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+html.mobile-app .modal .modalBody .fuels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.35rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+html.mobile-app .modal .modalBody .fuels > .current {
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+html.mobile-app .modal .modalBody .fuels > .sub,
+html.mobile-app .modal .modalBody .fuels > .add {
+  flex: 0 0 2.25rem;
+  margin: 0;
+}
