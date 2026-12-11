@@ -3518,3 +3518,9 @@ html.mobile-app #resources > .resource > .diff.is-stable {
 html.mobile-app #civics .job > .controls:empty {
   display: none !important;
 }
+
+
+/* Vue v-show keeps child buttons in the DOM, so :empty cannot hide these controls. */
+html.mobile-app #civics .job > .controls[style*="display: none"] {
+  display: none !important;
+}
